@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>בונה סטודיו — בניית אתרים לעסקים</title>
+<meta name="description" content="סטודיו לבניית אתרים לעסקים: דפי נחיתה, אתרי תדמית וחנויות אונליין. מחשבון הצעת מחיר מיידי, מסלולים שקופים, אתר באוויר תוך שבועיים.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧱</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0f14;
+    --bg2:#101722;
+    --card:#141c29;
+    --card-hover:#182236;
+    --line:rgba(148,180,255,.14);
+    --text:#eef3fb;
+    --muted:#9db0c9;
+    --accent:#4ade80;
+    --accent-dark:#22c55e;
+    --accent2:#60a5fa;
+    --accent3:#c084fc;
+    --radius:18px;
+    --shadow:0 20px 60px rgba(0,0,0,.45);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Heebo',system-ui,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.7;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--accent);color:#06240f}
+
+  /* ---------- nav ---------- */
+  nav{
+    position:fixed;top:0;right:0;left:0;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px clamp(16px,5vw,64px);
+    background:rgba(11,15,20,.72);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid transparent;
+    transition:border-color .3s;
+  }
+  nav.scrolled{border-bottom-color:var(--line)}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.25rem;letter-spacing:-.5px;text-decoration:none;color:var(--text)}
+  .logo .brick{
+    width:30px;height:30px;border-radius:9px;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    display:grid;place-items:center;font-size:.9rem;color:#06240f;font-weight:900;
+  }
+  .nav-links{display:flex;gap:28px;align-items:center}
+  .nav-links a{color:var(--muted);text-decoration:none;font-size:.95rem;font-weight:500;transition:color .2s}
+  .nav-links a:hover{color:var(--text)}
+  .nav-links a.btn{color:#06240f;font-weight:700;font-size:.95rem}
+  .nav-links a.btn:hover{color:#06240f}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--accent);color:#06240f;
+    padding:11px 24px;border-radius:999px;
+    font-weight:700;font-size:.95rem;text-decoration:none;border:none;cursor:pointer;
+    transition:transform .15s,box-shadow .2s,background .2s;
+    box-shadow:0 6px 24px rgba(74,222,128,.25);
+    font-family:inherit;
+  }
+  .btn:hover{transform:translateY(-2px);background:#5ef092;box-shadow:0 10px 32px rgba(74,222,128,.35)}
+  .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line);box-shadow:none}
+  .btn.ghost:hover{background:var(--card);border-color:rgba(148,180,255,.3)}
+  @media(max-width:760px){.nav-links a:not(.btn){display:none}}
+
+  /* ---------- hero ---------- */
+  header{
+    position:relative;
+    min-height:100svh;
+    display:flex;align-items:center;
+    padding:120px clamp(16px,5vw,64px) 60px;
+    background:
+      radial-gradient(900px 500px at 85% -10%,rgba(96,165,250,.14),transparent 60%),
+      radial-gradient(700px 500px at 10% 110%,rgba(74,222,128,.10),transparent 60%),
+      var(--bg);
+  }
+  #grid-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.5}
+  .hero-inner{
+    position:relative;z-index:2;
+    display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,5vw,72px);
+    align-items:center;max-width:1200px;margin:0 auto;width:100%;
+  }
+  @media(max-width:920px){.hero-inner{grid-template-columns:1fr}.browser-wrap{order:-1;max-width:460px;margin-inline:auto}}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:.85rem;font-weight:600;color:var(--accent);
+    background:rgba(74,222,128,.08);border:1px solid rgba(74,222,128,.25);
+    padding:6px 14px;border-radius:999px;margin-bottom:22px;
+  }
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(74,222,128,.5)}50%{box-shadow:0 0 0 6px rgba(74,222,128,0)}}
+  h1{
+    font-size:clamp(2.1rem,5.2vw,3.9rem);
+    font-weight:900;line-height:1.15;letter-spacing:-1px;margin-bottom:20px;
+  }
+  h1 .grad{
+    background:linear-gradient(90deg,var(--accent),var(--accent2) 55%,var(--accent3));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero-sub{font-size:clamp(1rem,1.6vw,1.2rem);color:var(--muted);max-width:520px;margin-bottom:34px}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+  .trust{display:flex;gap:26px;margin-top:44px;flex-wrap:wrap}
+  .trust div{display:flex;flex-direction:column}
+  .trust b{font-size:1.5rem;font-weight:800}
+  .trust span{font-size:.82rem;color:var(--muted)}
+
+  /* self-building browser mockup */
+  .browser-wrap{perspective:1200px}
+  .browser{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    box-shadow:var(--shadow);overflow:hidden;
+    transform:rotateY(-8deg) rotateX(4deg);
+    transition:transform .4s ease;
+  }
+  .browser-wrap:hover .browser{transform:rotateY(-3deg) rotateX(1deg)}
+  .browser-bar{
+    display:flex;align-items:center;gap:8px;padding:11px 14px;
+    background:rgba(255,255,255,.03);border-bottom:1px solid var(--line);
+  }
+  .b-dot{width:11px;height:11px;border-radius:50%}
+  .browser-url{
+    flex:1;margin-inline-start:8px;background:rgba(0,0,0,.3);
+    border-radius:7px;padding:4px 12px;font-size:.72rem;color:var(--muted);
+    direction:ltr;text-align:left;overflow:hidden;white-space:nowrap;
+  }
+  .browser-url .caret{display:inline-block;width:1px;background:var(--accent);animation:blink 1s steps(1) infinite;height:.9em;vertical-align:text-bottom}
+  @keyframes blink{50%{opacity:0}}
+  .browser-body{padding:18px;display:flex;flex-direction:column;gap:12px;min-height:280px}
+  .blk{
+    border-radius:10px;background:rgba(255,255,255,.06);
+    opacity:0;transform:translateY(14px) scale(.97);
+    animation:blockIn .5s forwards;
+  }
+  @keyframes blockIn{to{opacity:1;transform:none}}
+  .blk.hero-blk{height:84px;background:linear-gradient(120deg,rgba(74,222,128,.28),rgba(96,165,250,.28));position:relative;overflow:hidden}
+  .blk.hero-blk::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.15) 50%,transparent 70%);animation:shine 3.2s 1.4s infinite}
+  @keyframes shine{0%{transform:translateX(100%)}60%,100%{transform:translateX(-100%)}}
+  .blk-row{display:flex;gap:12px}
+  .blk-row .blk{flex:1;height:58px}
+  .blk.text1{height:12px;width:70%}
+  .blk.text2{height:12px;width:45%}
+  .blk.cta-blk{height:34px;width:38%;background:rgba(74,222,128,.55)}
+  .rebuild{
+    margin-top:12px;text-align:center;font-size:.8rem;color:var(--muted);
+  }
+  .rebuild button{
+    background:none;border:none;color:var(--accent2);cursor:pointer;
+    font-family:inherit;font-size:.8rem;text-decoration:underline;
+  }
+
+  /* ---------- sections base ---------- */
+  section{padding:clamp(64px,9vw,120px) clamp(16px,5vw,64px)}
+  .wrap{max-width:1200px;margin:0 auto}
+  .sec-head{max-width:640px;margin-bottom:clamp(32px,5vw,56px)}
+  .sec-tag{color:var(--accent);font-weight:700;font-size:.9rem;margin-bottom:10px;display:block}
+  h2{font-size:clamp(1.7rem,3.6vw,2.6rem);font-weight:800;letter-spacing:-.5px;line-height:1.25;margin-bottom:14px}
+  .sec-head p{color:var(--muted);font-size:1.05rem}
+
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- services ---------- */
+  .services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+  .svc{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:28px 24px;transition:transform .25s,border-color .25s,background .25s;
+  }
+  .svc:hover{transform:translateY(-6px);border-color:rgba(74,222,128,.35);background:var(--card-hover)}
+  .svc .ic{font-size:1.9rem;margin-bottom:14px;display:block}
+  .svc h3{font-size:1.15rem;font-weight:700;margin-bottom:8px}
+  .svc p{color:var(--muted);font-size:.93rem}
+
+  /* ---------- pricing ---------- */
+  #pricing{background:var(--bg2)}
+  .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;align-items:stretch}
+  .plan{
+    background:var(--card);border:1px solid var(--line);border-radius:22px;
+    padding:34px 28px;display:flex;flex-direction:column;position:relative;
+    transition:transform .25s,border-color .25s;
+  }
+  .plan:hover{transform:translateY(-6px)}
+  .plan.popular{border-color:rgba(74,222,128,.5);background:linear-gradient(180deg,rgba(74,222,128,.07),var(--card) 40%)}
+  .plan .flag{
+    position:absolute;top:-14px;right:28px;
+    background:var(--accent);color:#06240f;font-weight:800;font-size:.78rem;
+    padding:5px 16px;border-radius:999px;
+  }
+  .plan h3{font-size:1.25rem;font-weight:800}
+  .plan .for{color:var(--muted);font-size:.88rem;margin-bottom:18px}
+  .price{font-size:2.5rem;font-weight:900;letter-spacing:-1px}
+  .price small{font-size:.95rem;color:var(--muted);font-weight:500}
+  .price-note{color:var(--muted);font-size:.8rem;margin-bottom:22px}
+  .plan ul{list-style:none;margin-bottom:28px;flex:1}
+  .plan li{padding:7px 0;font-size:.93rem;color:#cfdbee;display:flex;gap:10px;align-items:flex-start}
+  .plan li::before{content:'✓';color:var(--accent);font-weight:900;flex-shrink:0}
+  .plan li.no{color:#64748b}
+  .plan li.no::before{content:'—';color:#475569}
+  .maint-note{
+    margin-top:26px;text-align:center;color:var(--muted);font-size:.92rem;
+    background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:16px 20px;
+  }
+  .maint-note b{color:var(--text)}
+
+  /* ---------- calculator ---------- */
+  .calc{
+    display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:start;
+  }
+  @media(max-width:880px){.calc{grid-template-columns:1fr}}
+  .calc-panel{
+    background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px;
+  }
+  .calc label.group-label{display:block;font-weight:700;margin:26px 0 12px;font-size:.98rem}
+  .calc label.group-label:first-child{margin-top:0}
+  .seg{display:flex;gap:10px;flex-wrap:wrap}
+  .seg button{
+    flex:1;min-width:110px;
+    background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--muted);
+    border-radius:13px;padding:13px 10px;cursor:pointer;font-family:inherit;font-size:.9rem;font-weight:600;
+    transition:all .2s;text-align:center;
+  }
+  .seg button .seg-ic{display:block;font-size:1.3rem;margin-bottom:4px}
+  .seg button.on{background:rgba(74,222,128,.12);border-color:var(--accent);color:var(--text)}
+  .slider-row{display:flex;align-items:center;gap:16px}
+  input[type=range]{
+    flex:1;appearance:none;-webkit-appearance:none;height:6px;border-radius:99px;
+    background:linear-gradient(to left,var(--accent) var(--fill,30%),rgba(255,255,255,.1) var(--fill,30%));
+    outline:none;
+  }
+  input[type=range]::-webkit-slider-thumb{
+    appearance:none;-webkit-appearance:none;width:22px;height:22px;border-radius:50%;
+    background:var(--accent);border:3px solid #0b0f14;box-shadow:0 0 0 2px var(--accent);cursor:pointer;
+  }
+  .pages-num{font-weight:800;font-size:1.2rem;min-width:70px;text-align:center;background:rgba(255,255,255,.05);border-radius:10px;padding:6px 10px}
+  .extras{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(max-width:560px){.extras{grid-template-columns:1fr}}
+  .extra{
+    display:flex;align-items:center;gap:10px;
+    background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;
+    padding:12px 14px;cursor:pointer;font-size:.88rem;transition:all .2s;user-select:none;
+  }
+  .extra:hover{border-color:rgba(148,180,255,.3)}
+  .extra.on{background:rgba(96,165,250,.12);border-color:var(--accent2)}
+  .extra input{display:none}
+  .extra .box{
+    width:19px;height:19px;border-radius:6px;border:2px solid var(--muted);
+    display:grid;place-items:center;font-size:.7rem;color:#06240f;flex-shrink:0;transition:all .2s;
+  }
+  .extra.on .box{background:var(--accent2);border-color:var(--accent2);color:#0b1a33}
+  .extra .xprice{margin-inline-start:auto;color:var(--muted);font-size:.8rem;white-space:nowrap}
+
+  .quote{
+    position:sticky;top:90px;
+    background:linear-gradient(160deg,#16233a,#101b2e);
+    border:1px solid rgba(96,165,250,.3);border-radius:22px;padding:32px;
+    box-shadow:var(--shadow);
+  }
+  .quote h3{font-size:1.05rem;color:var(--muted);font-weight:600}
+  .quote .total{
+    font-size:clamp(2.4rem,4vw,3.2rem);font-weight:900;letter-spacing:-1.5px;
+    background:linear-gradient(90deg,var(--accent),var(--accent2));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    margin:6px 0 2px;direction:ltr;text-align:right;
+  }
+  .quote .range{color:var(--muted);font-size:.85rem;margin-bottom:20px}
+  .quote-lines{border-top:1px solid var(--line);margin-top:18px;padding-top:14px;font-size:.88rem}
+  .quote-lines div{display:flex;justify-content:space-between;padding:4px 0;color:#cfdbee}
+  .quote-lines div span:last-child{direction:ltr}
+  .quote .monthly{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:.88rem;color:var(--muted)}
+  .quote .monthly b{color:var(--text)}
+  .quote .btn{width:100%;justify-content:center;margin-top:22px}
+  .quote .disclaimer{font-size:.72rem;color:#64748b;margin-top:12px;text-align:center}
+
+  /* ---------- process ---------- */
+  #process{background:var(--bg2)}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;counter-reset:step}
+  .step{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px 22px;position:relative;counter-increment:step;
+  }
+  .step::before{
+    content:counter(step);
+    display:grid;place-items:center;width:38px;height:38px;border-radius:12px;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));color:#06240f;
+    font-weight:900;font-size:1.05rem;margin-bottom:14px;
+  }
+  .step h3{font-size:1.05rem;font-weight:700;margin-bottom:6px}
+  .step p{color:var(--muted);font-size:.88rem}
+  .step .dur{display:inline-block;margin-top:12px;font-size:.75rem;color:var(--accent);background:rgba(74,222,128,.08);padding:3px 10px;border-radius:999px}
+
+  /* ---------- faq ---------- */
+  .faq-list{max-width:760px}
+  details{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    margin-bottom:12px;overflow:hidden;
+  }
+  summary{
+    list-style:none;cursor:pointer;padding:18px 22px;font-weight:600;font-size:1rem;
+    display:flex;justify-content:space-between;align-items:center;gap:12px;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:'+';font-size:1.4rem;color:var(--accent);transition:transform .25s;flex-shrink:0}
+  details[open] summary::after{transform:rotate(45deg)}
+  details .ans{padding:0 22px 20px;color:var(--muted);font-size:.93rem}
+
+  /* ---------- contact ---------- */
+  #contact .contact-card{
+    background:linear-gradient(135deg,rgba(74,222,128,.1),rgba(96,165,250,.1)),var(--card);
+    border:1px solid var(--line);border-radius:26px;
+    padding:clamp(32px,6vw,64px);text-align:center;max-width:860px;margin:0 auto;
+  }
+  #contact h2{margin-bottom:10px}
+  #contact p{color:var(--muted);max-width:480px;margin:0 auto 30px}
+  .contact-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn.whatsapp{background:#25d366;color:#05250f;box-shadow:0 6px 24px rgba(37,211,102,.25)}
+  .btn.whatsapp:hover{background:#3be37a}
+
+  footer{
+    border-top:1px solid var(--line);padding:30px clamp(16px,5vw,64px);
+    display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;
+    color:var(--muted);font-size:.85rem;
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a class="logo" href="#"><span class="brick">ב</span> בונה סטודיו</a>
+  <div class="nav-links">
+    <a href="#services">שירותים</a>
+    <a href="#pricing">מסלולים</a>
+    <a href="#calculator">מחשבון מחיר</a>
+    <a href="#process">איך זה עובד</a>
+    <a href="#faq">שאלות</a>
+    <a class="btn" href="#calculator">קבלו הצעת מחיר</a>
+  </div>
+</nav>
+
+<header>
+  <canvas id="grid-canvas"></canvas>
+  <div class="hero-inner">
+    <div>
+      <span class="eyebrow"><span class="dot"></span> מקבלים פרויקטים חדשים לדצמבר</span>
+      <h1>האתר של העסק שלכם,<br><span class="grad">בנוי כמו שצריך.</span></h1>
+      <p class="hero-sub">דפי נחיתה, אתרי תדמית וחנויות אונליין — בעיצוב מותאם אישית, מהירים בטירוף ומוכנים לקידום בגוגל. מחיר שקוף מראש, אתר באוויר תוך 14 ימים.</p>
+      <div class="hero-ctas">
+        <a class="btn" href="#calculator">חשבו כמה זה יעלה לכם ←</a>
+        <a class="btn ghost" href="#pricing">צפו במסלולים</a>
+      </div>
+      <div class="trust">
+        <div><b data-count="80">0</b><span>אתרים באוויר</span></div>
+        <div><b data-count="14">0</b><span>ימים עד עלייה לאוויר</span></div>
+        <div><b data-count="100">0</b><span>% שקיפות במחיר</span></div>
+      </div>
+    </div>
+
+    <div class="browser-wrap">
+      <div class="browser">
+        <div class="browser-bar">
+          <span class="b-dot" style="background:#f87171"></span>
+          <span class="b-dot" style="background:#fbbf24"></span>
+          <span class="b-dot" style="background:#4ade80"></span>
+          <div class="browser-url"><span id="typed-url"></span><span class="caret"></span></div>
+        </div>
+        <div class="browser-body" id="browser-body"></div>
+      </div>
+      <p class="rebuild">ככה האתר שלכם נבנה — <button id="rebuild-btn" type="button">לחצו לבנייה מחדש ↻</button></p>
+    </div>
+  </div>
+</header>
+
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">מה אנחנו בונים</span>
+      <h2>כל מה שעסק צריך כדי להיראות מצוין אונליין</h2>
+      <p>לא תבניות גנריות. כל אתר מעוצב סביב העסק, הקהל והמטרה שלכם.</p>
+    </div>
+    <div class="services-grid">
+      <div class="svc reveal"><span class="ic">🚀</span><h3>דפי נחיתה</h3><p>עמוד אחד ממוקד שממיר גולשים ללקוחות — מושלם לקמפיינים ממומנים ולהשקות.</p></div>
+      <div class="svc reveal"><span class="ic">🏢</span><h3>אתרי תדמית</h3><p>אתר מלא לעסק: אודות, שירותים, המלצות ויצירת קשר. הבית הדיגיטלי שלכם.</p></div>
+      <div class="svc reveal"><span class="ic">🛒</span><h3>חנויות אונליין</h3><p>מכירה ישירה ללקוחות עם סליקה, ניהול מלאי ומשלוחים — הכל מחובר ועובד.</p></div>
+      <div class="svc reveal"><span class="ic">📈</span><h3>קידום ותחזוקה</h3><p>SEO טכני, מהירות, אבטחה ועדכונים שוטפים — כדי שהאתר ימשיך לעבוד בשבילכם.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">מסלולים ומחירים</span>
+      <h2>מחיר שקוף. בלי הפתעות בסוף.</h2>
+      <p>שלושה מסלולים ברורים שמכסים את רוב העסקים. צריכים משהו אחר? המחשבון למטה יתפור לכם הצעה מדויקת.</p>
+    </div>
+    <div class="plans">
+      <div class="plan reveal">
+        <h3>🚀 דף נחיתה</h3>
+        <div class="for">לקמפיינים, השקות ועסקים בתחילת הדרך</div>
+        <div class="price">₪2,900</div>
+        <div class="price-note">תשלום חד־פעמי · לפני מע״מ</div>
+        <ul>
+          <li>עמוד אחד בעיצוב מותאם אישית</li>
+          <li>מותאם מושלם למובייל</li>
+          <li>טופס לידים + חיבור לוואטסאפ</li>
+          <li>פיקסלים לפרסום ממומן</li>
+          <li>עלייה לאוויר תוך 7 ימים</li>
+          <li class="no">עמודים נוספים</li>
+          <li class="no">חנות וסליקה</li>
+        </ul>
+        <a class="btn ghost" href="#contact" style="justify-content:center">מתחילים בקטן</a>
+      </div>
+
+      <div class="plan popular reveal">
+        <span class="flag">הכי פופולרי</span>
+        <h3>🏢 אתר תדמית</h3>
+        <div class="for">לעסקים שרוצים נוכחות רצינית ברשת</div>
+        <div class="price">₪6,900</div>
+        <div class="price-note">תשלום חד־פעמי · לפני מע״מ</div>
+        <ul>
+          <li>עד 6 עמודים בעיצוב ייחודי</li>
+          <li>כתיבת תוכן שיווקי בסיסית</li>
+          <li>SEO טכני מלא לקידום בגוגל</li>
+          <li>גלריה, המלצות וטפסים חכמים</li>
+          <li>חיבור לגוגל אנליטיקס ומפות</li>
+          <li>הדרכה לניהול עצמי של האתר</li>
+          <li>עלייה לאוויר תוך 14 ימים</li>
+        </ul>
+        <a class="btn" href="#contact" style="justify-content:center">זה המסלול שלי</a>
+      </div>
+
+      <div class="plan reveal">
+        <h3>🛒 חנות אונליין</h3>
+        <div class="for">לעסקים שמוכרים מוצרים באינטרנט</div>
+        <div class="price">₪13,900</div>
+        <div class="price-note">תשלום חד־פעמי · לפני מע״מ</div>
+        <ul>
+          <li>חנות מלאה עם עגלה וסליקה</li>
+          <li>העלאת עד 30 מוצרים ראשונים</li>
+          <li>חיבור משלוחים וחשבוניות</li>
+          <li>קופונים, מבצעים ומועדון לקוחות</li>
+          <li>SEO לעמודי מוצרים</li>
+          <li>הדרכת ניהול חנות מלאה</li>
+          <li>עלייה לאוויר תוך 21 ימים</li>
+        </ul>
+        <a class="btn ghost" href="#contact" style="justify-content:center">בואו נמכור</a>
+      </div>
+    </div>
+    <div class="maint-note reveal">
+      🛡️ <b>חבילת ליווי ותחזוקה — ₪190/חודש:</b> אחסון מהיר, אבטחה וגיבויים, עדכוני תוכן קטנים ותמיכה בוואטסאפ. אפשר לצרף לכל מסלול, בלי התחייבות.
+    </div>
+  </div>
+</section>
+
+<section id="calculator">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">מחשבון הצעת מחיר</span>
+      <h2>כמה יעלה האתר שלכם? בדקו בעצמכם.</h2>
+      <p>בחרו מה אתם צריכים וקבלו הערכת מחיר מיידית — בלי להשאיר פרטים ובלי שיחת מכירה.</p>
+    </div>
+
+    <div class="calc">
+      <div class="calc-panel reveal">
+        <label class="group-label">איזה אתר אתם צריכים?</label>
+        <div class="seg" id="type-seg">
+          <button data-type="landing" data-base="2900"><span class="seg-ic">🚀</span>דף נחיתה</button>
+          <button data-type="business" data-base="6900" class="on"><span class="seg-ic">🏢</span>אתר תדמית</button>
+          <button data-type="shop" data-base="13900"><span class="seg-ic">🛒</span>חנות אונליין</button>
+        </div>
+
+        <label class="group-label" id="pages-label">כמה עמודים? <span style="color:var(--muted);font-weight:400;font-size:.85rem">(מעבר ל־6 הראשונים: ‎₪450 לעמוד)</span></label>
+        <div class="slider-row" id="pages-row">
+          <input type="range" id="pages" min="1" max="20" value="6">
+          <div class="pages-num"><span id="pages-val">6</span> עמודים</div>
+        </div>
+
+        <label class="group-label">תוספות שוות</label>
+        <div class="extras" id="extras">
+          <label class="extra"><input type="checkbox" value="900" data-name="כתיבת תוכן מקצועית"><span class="box">✓</span>כתיבת תוכן מקצועית<span class="xprice">‎+₪900</span></label>
+          <label class="extra"><input type="checkbox" value="1100" data-name="קידום SEO מתקדם"><span class="box">✓</span>קידום SEO מתקדם<span class="xprice">‎+₪1,100</span></label>
+          <label class="extra"><input type="checkbox" value="1200" data-name="שפה נוספת (אנגלית)"><span class="box">✓</span>שפה נוספת (אנגלית)<span class="xprice">‎+₪1,200</span></label>
+          <label class="extra"><input type="checkbox" value="700" data-name="בלוג / מערכת מאמרים"><span class="box">✓</span>בלוג / מערכת מאמרים<span class="xprice">‎+₪700</span></label>
+          <label class="extra"><input type="checkbox" value="900" data-name="אנימציות ואפקטים מתקדמים"><span class="box">✓</span>אנימציות ואפקטים<span class="xprice">‎+₪900</span></label>
+          <label class="extra"><input type="checkbox" value="600" data-name="חיבור CRM / ניוזלטר"><span class="box">✓</span>חיבור CRM / ניוזלטר<span class="xprice">‎+₪600</span></label>
+        </div>
+
+        <label class="group-label">ליווי חודשי</label>
+        <div class="extras">
+          <label class="extra" style="grid-column:1/-1"><input type="checkbox" id="maint" value="190"><span class="box">✓</span>חבילת ליווי ותחזוקה — אחסון, אבטחה, עדכונים ותמיכה<span class="xprice">‎₪190/חודש</span></label>
+        </div>
+      </div>
+
+      <div class="quote reveal">
+        <h3>ההערכה שלכם</h3>
+        <div class="total" id="total">₪6,900</div>
+        <div class="range" id="range-note">טווח צפוי: ‎₪6,200–₪7,600</div>
+        <div class="quote-lines" id="quote-lines"></div>
+        <div class="monthly" id="monthly-line" style="display:none">+ ליווי חודשי: <b>₪190/חודש</b></div>
+        <a class="btn" id="quote-cta" href="#contact">רוצים את ההצעה הזו? דברו איתנו</a>
+        <div class="disclaimer">* הערכה ראשונית לפני מע״מ. מחיר סופי נקבע אחרי שיחת אפיון קצרה.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">איך זה עובד</span>
+      <h2>מרעיון לאתר באוויר — ב־5 צעדים</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><h3>שיחת אפיון</h3><p>מכירים את העסק, הקהל והמטרות. מגדירים יחד מה האתר צריך להשיג.</p><span class="dur">30 דקות</span></div>
+      <div class="step reveal"><h3>הצעה וסגירה</h3><p>הצעת מחיר מסודרת עם כל מה שכלול. חתמתם? יוצאים לדרך.</p><span class="dur">יום אחד</span></div>
+      <div class="step reveal"><h3>עיצוב</h3><p>סקיצת עיצוב מותאמת למותג שלכם, עם סבב תיקונים עד שאתם מרוצים.</p><span class="dur">3–5 ימים</span></div>
+      <div class="step reveal"><h3>בנייה</h3><p>פיתוח האתר, חיבור טפסים ומערכות, בדיקות מובייל ומהירות.</p><span class="dur">5–10 ימים</span></div>
+      <div class="step reveal"><h3>עלייה לאוויר</h3><p>חיבור דומיין, הטמעת אנליטיקס והדרכה מלאה. האתר שלכם — בידיים שלכם.</p><span class="dur">יום אחד 🎉</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">שאלות נפוצות</span>
+      <h2>כל מה שרציתם לדעת</h2>
+    </div>
+    <div class="faq-list reveal">
+      <details>
+        <summary>כמה זמן לוקח עד שהאתר באוויר?</summary>
+        <div class="ans">דף נחיתה — עד 7 ימים. אתר תדמית — עד 14 ימים. חנות אונליין — עד 21 ימים. הזמנים נספרים מרגע שקיבלנו מכם את החומרים (לוגו, טקסטים, תמונות), ואם בחרתם כתיבת תוכן אצלנו — אנחנו מזרזים גם את זה.</div>
+      </details>
+      <details>
+        <summary>מה לגבי דומיין ואחסון?</summary>
+        <div class="ans">אנחנו מלווים אתכם ברכישת דומיין על שמכם (חשוב! הדומיין תמיד בבעלותכם, לא שלנו) ומגדירים הכל. אחסון מהיר ומאובטח כלול בחבילת הליווי החודשית, או שתוכלו לארח אצל כל ספק שתבחרו.</div>
+      </details>
+      <details>
+        <summary>אוכל לעדכן את האתר בעצמי אחרי המסירה?</summary>
+        <div class="ans">בהחלט. כל אתר נמסר עם הדרכה מוקלטת וגישה מלאה למערכת הניהול, כך שתוכלו לעדכן טקסטים, תמונות ומוצרים לבד. ואם אין לכם זמן — חבילת הליווי כוללת עדכוני תוכן קטנים על חשבוננו.</div>
+      </details>
+      <details>
+        <summary>האם המחיר כולל הכל או שיש עלויות נסתרות?</summary>
+        <div class="ans">המחיר שתקבלו בהצעה הוא המחיר. העלויות היחידות שאינן שלנו הן דומיין (כ־80–100 ₪ לשנה לרשם הדומיינים) ואחסון אם בחרתם שלא לקחת את חבילת הליווי. הכל כתוב בהצעה מראש, שחור על גבי לבן.</div>
+      </details>
+      <details>
+        <summary>מה אם לא אהיה מרוצה מהעיצוב?</summary>
+        <div class="ans">שלב העיצוב כולל סבבי תיקונים עד לאישור שלכם — לא מתקדמים לבנייה לפני שאתם מאוהבים בסקיצה. ואם אחרי שיחת האפיון תרגישו שזה לא מתאים, תקבלו את המקדמה בחזרה. פשוט.</div>
+      </details>
+      <details>
+        <summary>האתר יהיה מהיר ויופיע בגוגל?</summary>
+        <div class="ans">כן. כל אתר נבנה עם SEO טכני מלא (מבנה נכון, מהירות, מובייל, מפת אתר) שמהווה את הבסיס לקידום בגוגל. קידום אורגני שוטף (תוכן וקישורים) הוא שירות נפרד שנשמח להציע — או להמליץ על שותפים שאנחנו סומכים עליהם.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-card reveal">
+    <h2>מוכנים לאתר שעובד בשבילכם?</h2>
+    <p>ספרו לנו על העסק בוואטסאפ או במייל — ותקבלו הצעת מחיר מסודרת תוך יום עבודה.</p>
+    <div class="contact-btns">
+      <a class="btn whatsapp" id="wa-btn" href="#" target="_blank" rel="noopener">💬 דברו איתנו בוואטסאפ</a>
+      <a class="btn ghost" id="mail-btn" href="#">📧 שלחו לנו מייל</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 בונה סטודיו · בניית אתרים לעסקים</span>
+  <span>נבנה באהבה — וכן, גם את האתר הזה בנינו בעצמנו 😉</span>
+</footer>
+
+<script>
+/* ======== עדכנו כאן את פרטי הקשר שלכם ======== */
+const CONTACT = {
+  phone: '972500000000',          // מספר וואטסאפ בפורמט בינלאומי, בלי +
+  email: 'hello@example.com'      // כתובת המייל של העסק
+};
+/* ============================================= */
+
+// contact buttons
+const waText = encodeURIComponent('היי! אשמח לקבל הצעת מחיר לאתר לעסק שלי 🙂');
+document.getElementById('wa-btn').href = `https://wa.me/${CONTACT.phone}?text=${waText}`;
+document.getElementById('mail-btn').href = `mailto:${CONTACT.email}?subject=${encodeURIComponent('הצעת מחיר לאתר')}`;
+
+// nav scroll state
+const nav = document.getElementById('nav');
+addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 10), {passive:true});
+
+// reveal on scroll
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+}), {threshold:.12});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// animated counters
+const cio = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  cio.unobserve(e.target);
+  const el = e.target, target = +el.dataset.count, t0 = performance.now();
+  (function tick(t){
+    const p = Math.min((t - t0) / 1200, 1);
+    el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+    if (p < 1) requestAnimationFrame(tick); else el.textContent = target + (target === 100 ? '%' : '+');
+  })(t0);
+}), {threshold:.6});
+document.querySelectorAll('[data-count]').forEach(el => cio.observe(el));
+
+// hero: typed URL + self-building site
+const urlEl = document.getElementById('typed-url');
+const bodyEl = document.getElementById('browser-body');
+function buildSite() {
+  urlEl.textContent = '';
+  bodyEl.innerHTML = '';
+  const url = 'https://your-business.co.il';
+  let i = 0;
+  (function type(){
+    if (i <= url.length) { urlEl.textContent = url.slice(0, i++); setTimeout(type, 55); }
+    else assemble();
+  })();
+  function assemble(){
+    const blocks = [
+      '<div class="blk hero-blk" style="animation-delay:.1s"></div>',
+      '<div class="blk text1" style="animation-delay:.35s"></div>',
+      '<div class="blk text2" style="animation-delay:.5s"></div>',
+      '<div class="blk-row"><div class="blk" style="animation-delay:.7s"></div><div class="blk" style="animation-delay:.85s"></div><div class="blk" style="animation-delay:1s"></div></div>',
+      '<div class="blk cta-blk" style="animation-delay:1.25s"></div>'
+    ];
+    bodyEl.innerHTML = blocks.join('');
+  }
+}
+buildSite();
+document.getElementById('rebuild-btn').addEventListener('click', buildSite);
+
+// hero canvas: subtle drifting grid dots
+const cv = document.getElementById('grid-canvas'), cx = cv.getContext('2d');
+let W, H, dots = [];
+function resize(){
+  W = cv.width = cv.offsetWidth * devicePixelRatio;
+  H = cv.height = cv.offsetHeight * devicePixelRatio;
+  dots = Array.from({length: 70}, () => ({
+    x: Math.random()*W, y: Math.random()*H,
+    r: (Math.random()*1.6+.6)*devicePixelRatio,
+    vx: (Math.random()-.5)*.18*devicePixelRatio,
+    vy: (Math.random()-.5)*.18*devicePixelRatio,
+    c: Math.random() > .5 ? '116,222,128' : '96,165,250'
+  }));
+}
+resize(); addEventListener('resize', resize);
+(function draw(){
+  cx.clearRect(0,0,W,H);
+  for (const d of dots) {
+    d.x += d.vx; d.y += d.vy;
+    if (d.x < 0 || d.x > W) d.vx *= -1;
+    if (d.y < 0 || d.y > H) d.vy *= -1;
+    cx.beginPath(); cx.arc(d.x, d.y, d.r, 0, 7);
+    cx.fillStyle = `rgba(${d.c},.55)`; cx.fill();
+  }
+  for (let i = 0; i < dots.length; i++) for (let j = i+1; j < dots.length; j++) {
+    const a = dots[i], b = dots[j], dx = a.x-b.x, dy = a.y-b.y, dist = dx*dx+dy*dy;
+    const max = (130*devicePixelRatio)**2;
+    if (dist < max) {
+      cx.strokeStyle = `rgba(120,160,220,${.12*(1-dist/max)})`;
+      cx.lineWidth = devicePixelRatio*.5;
+      cx.beginPath(); cx.moveTo(a.x,a.y); cx.lineTo(b.x,b.y); cx.stroke();
+    }
+  }
+  requestAnimationFrame(draw);
+})();
+
+// ---------- price calculator ----------
+const TYPE_META = {
+  landing:  {label:'דף נחיתה',   base:2900,  freePages:1,  maxPages:3},
+  business: {label:'אתר תדמית',  base:6900,  freePages:6,  maxPages:20},
+  shop:     {label:'חנות אונליין', base:13900, freePages:8, maxPages:30}
+};
+const PAGE_PRICE = 450;
+let curType = 'business';
+
+const seg = document.getElementById('type-seg');
+const pages = document.getElementById('pages');
+const pagesVal = document.getElementById('pages-val');
+const extrasEl = document.getElementById('extras');
+const maint = document.getElementById('maint');
+const nis = n => '₪' + n.toLocaleString('he-IL');
+
+seg.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  seg.querySelectorAll('button').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  curType = b.dataset.type;
+  const m = TYPE_META[curType];
+  pages.max = m.maxPages;
+  pages.value = m.freePages;
+  calc();
+});
+
+pages.addEventListener('input', calc);
+document.querySelectorAll('.extra input').forEach(ch =>
+  ch.addEventListener('change', () => { ch.closest('.extra').classList.toggle('on', ch.checked); calc(); })
+);
+
+function calc(){
+  const m = TYPE_META[curType];
+  pagesVal.textContent = pages.value;
+  pages.style.setProperty('--fill', ((pages.value - pages.min) / (pages.max - pages.min) * 100) + '%');
+
+  const extraPages = Math.max(0, pages.value - m.freePages);
+  const pagesCost = extraPages * PAGE_PRICE;
+
+  let extrasCost = 0;
+  const lines = [[`${m.label} (בסיס)`, m.base]];
+  if (extraPages > 0) lines.push([`${extraPages} עמודים נוספים`, pagesCost]);
+  extrasEl.querySelectorAll('input:checked').forEach(ch => {
+    extrasCost += +ch.value;
+    lines.push([ch.dataset.name, +ch.value]);
+  });
+
+  const total = m.base + pagesCost + extrasCost;
+  document.getElementById('total').textContent = nis(total);
+  document.getElementById('range-note').textContent =
+    `טווח צפוי: ‎${nis(Math.round(total*.9/100)*100)}–${nis(Math.round(total*1.1/100)*100)}`;
+  document.getElementById('quote-lines').innerHTML =
+    lines.map(([n,v]) => `<div><span>${n}</span><span>${nis(v)}</span></div>`).join('');
+  document.getElementById('monthly-line').style.display = maint.checked ? 'block' : 'none';
+
+  const summary = lines.map(([n,v]) => `• ${n} — ${nis(v)}`).join('\n') +
+    `\nסה״כ: ${nis(total)}` + (maint.checked ? '\n+ ליווי חודשי ₪190' : '');
+  document.getElementById('wa-btn').href =
+    `https://wa.me/${CONTACT.phone}?text=${encodeURIComponent('היי! בניתי הצעה במחשבון באתר:\n' + summary + '\nאשמח שנדבר 🙂')}`;
+}
+calc();
+
+// quote CTA scrolls to contact (whatsapp link already carries the quote)
+</script>
+</body>
+</html>
