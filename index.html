@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>בונה סטודיו — בניית אתרים לעסקים</title>
 <meta name="description" content="סטודיו לבניית אתרים לעסקים: דפי נחיתה, אתרי תדמית וחנויות אונליין. מחשבון הצעת מחיר מיידי, מסלולים שקופים, אתר באוויר תוך שבועיים.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧱</text></svg>">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234ade80'/%3E%3Cstop offset='1' stop-color='%2360a5fa'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='24' fill='url(%23g)'/%3E%3Ctext x='50' y='74' font-size='62' font-family='Arial,sans-serif' font-weight='900' text-anchor='middle' fill='%2306240f'%3E%D7%91%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -26,6 +26,7 @@
     --shadow:0 20px 60px rgba(0,0,0,.45);
   }
   *{margin:0;padding:0;box-sizing:border-box}
+  .isv{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.12em;flex-shrink:0}
   html{scroll-behavior:smooth}
   body{
     font-family:'Heebo',system-ui,sans-serif;
@@ -175,7 +176,11 @@
     padding:28px 24px;transition:transform .25s,border-color .25s,background .25s;
   }
   .svc:hover{transform:translateY(-6px);border-color:rgba(74,222,128,.35);background:var(--card-hover)}
-  .svc .ic{font-size:1.9rem;margin-bottom:14px;display:block}
+  .svc .ic{
+    width:48px;height:48px;border-radius:14px;margin-bottom:16px;
+    background:rgba(74,222,128,.09);border:1px solid rgba(74,222,128,.28);
+    display:grid;place-items:center;color:var(--accent);font-size:1.45rem;
+  }
   .svc h3{font-size:1.15rem;font-weight:700;margin-bottom:8px}
   .svc p{color:var(--muted);font-size:.93rem}
 
@@ -194,7 +199,8 @@
     background:var(--accent);color:#06240f;font-weight:800;font-size:.78rem;
     padding:5px 16px;border-radius:999px;
   }
-  .plan h3{font-size:1.25rem;font-weight:800}
+  .plan h3{font-size:1.25rem;font-weight:800;display:flex;align-items:center;gap:10px;color:var(--text)}
+  .plan h3 .isv{color:var(--accent);font-size:1.15em}
   .plan .for{color:var(--muted);font-size:.88rem;margin-bottom:18px}
   .price{font-size:2.5rem;font-weight:900;letter-spacing:-1px}
   .price small{font-size:.95rem;color:var(--muted);font-weight:500}
@@ -344,7 +350,10 @@
   .chip{
     background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:999px;
     padding:7px 16px;font-size:.84rem;color:#cfdbee;
+    display:inline-flex;align-items:center;gap:7px;
   }
+  .chip .isv{color:var(--accent);font-size:1.05em}
+  .maint-note .isv{color:var(--accent);font-size:1.1em;vertical-align:-.18em}
 
   /* ---------- faq ---------- */
   .faq-list{max-width:760px}
@@ -450,6 +459,28 @@
 </head>
 <body>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-rocket" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></symbol>
+<symbol id="i-building" viewBox="0 0 24 24"><path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16"/><path d="M3 21h18"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/><path d="M10 21v-3h4v3"/></symbol>
+<symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h2.5l2.3 12.2a2 2 0 0 0 2 1.8h7.6a2 2 0 0 0 2-1.6L20.5 7H5"/></symbol>
+<symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V5"/><circle cx="12" cy="3.5" r="1.2"/><path d="M9 12.5v2M15 12.5v2"/><path d="M2 12v4M22 12v4"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-5 3 3 5-7"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-grad" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/><path d="M22 9v6"/></symbol>
+<symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></symbol>
+<symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></symbol>
+<symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3 3-5 6.5-5s6.5 2 6.5 5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M18 15.3c2.1.7 3.5 2.2 3.5 4.7"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-3.5 3.6-6 8-6s8 2.5 8 6"/></symbol>
+</defs></svg>
+
 <nav id="nav">
   <a class="logo" href="#"><span class="brick">ב</span> בונה סטודיו</a>
   <div class="nav-links">
@@ -491,7 +522,7 @@
         </div>
         <div class="browser-body" id="browser-body"></div>
       </div>
-      <p class="rebuild">ככה האתר שלכם נבנה — <button id="rebuild-btn" type="button">לחצו לבנייה מחדש ↻</button></p>
+      <p class="rebuild">ככה האתר שלכם נבנה — <button id="rebuild-btn" type="button">לחצו לבנייה מחדש <svg class="isv"><use href="#i-refresh"/></svg></button></p>
     </div>
   </div>
 </header>
@@ -504,11 +535,11 @@
       <p>לא תבניות גנריות. כל אתר מעוצב סביב העסק, הקהל והמטרה שלכם.</p>
     </div>
     <div class="services-grid">
-      <div class="svc reveal"><span class="ic">🚀</span><h3>דפי נחיתה</h3><p>עמוד אחד ממוקד שממיר גולשים ללקוחות — מושלם לקמפיינים ממומנים ולהשקות.</p></div>
-      <div class="svc reveal"><span class="ic">🏢</span><h3>אתרי תדמית</h3><p>אתר מלא לעסק: אודות, שירותים, המלצות ויצירת קשר. הבית הדיגיטלי שלכם.</p></div>
-      <div class="svc reveal"><span class="ic">🛒</span><h3>חנויות אונליין</h3><p>מכירה ישירה ללקוחות עם סליקה, ניהול מלאי ומשלוחים — הכל מחובר ועובד.</p></div>
-      <div class="svc reveal"><span class="ic">🤖</span><h3>צ'אט בוט AI</h3><p>נציג וירטואלי שעונה ללקוחות 24/7 ישירות מהאתר — בדיוק כמו הבוט שבפינת המסך 👈</p></div>
-      <div class="svc reveal"><span class="ic">📈</span><h3>קידום ותחזוקה</h3><p>SEO טכני, מהירות, אבטחה ועדכונים שוטפים — כדי שהאתר ימשיך לעבוד בשבילכם.</p></div>
+      <div class="svc reveal"><span class="ic"><svg class="isv"><use href="#i-rocket"/></svg></span><h3>דפי נחיתה</h3><p>עמוד אחד ממוקד שממיר גולשים ללקוחות — מושלם לקמפיינים ממומנים ולהשקות.</p></div>
+      <div class="svc reveal"><span class="ic"><svg class="isv"><use href="#i-building"/></svg></span><h3>אתרי תדמית</h3><p>אתר מלא לעסק: אודות, שירותים, המלצות ויצירת קשר. הבית הדיגיטלי שלכם.</p></div>
+      <div class="svc reveal"><span class="ic"><svg class="isv"><use href="#i-cart"/></svg></span><h3>חנויות אונליין</h3><p>מכירה ישירה ללקוחות עם סליקה, ניהול מלאי ומשלוחים — הכל מחובר ועובד.</p></div>
+      <div class="svc reveal"><span class="ic"><svg class="isv"><use href="#i-bot"/></svg></span><h3>צ'אט בוט AI</h3><p>נציג וירטואלי שעונה ללקוחות 24/7 ישירות מהאתר — נסו בעצמכם את הבוט שבפינת המסך.</p></div>
+      <div class="svc reveal"><span class="ic"><svg class="isv"><use href="#i-chart"/></svg></span><h3>קידום ותחזוקה</h3><p>SEO טכני, מהירות, אבטחה ועדכונים שוטפים — כדי שהאתר ימשיך לעבוד בשבילכם.</p></div>
     </div>
   </div>
 </section>
@@ -522,7 +553,7 @@
     </div>
     <div class="plans">
       <div class="plan reveal">
-        <h3>🚀 דף נחיתה</h3>
+        <h3><svg class="isv"><use href="#i-rocket"/></svg>דף נחיתה</h3>
         <div class="for">לקמפיינים, השקות ועסקים בתחילת הדרך</div>
         <div class="price">₪2,900</div>
         <div class="price-note">תשלום חד־פעמי · לפני מע״מ</div>
@@ -540,7 +571,7 @@
 
       <div class="plan popular reveal">
         <span class="flag">הכי פופולרי</span>
-        <h3>🏢 אתר תדמית</h3>
+        <h3><svg class="isv"><use href="#i-building"/></svg>אתר תדמית</h3>
         <div class="for">לעסקים שרוצים נוכחות רצינית ברשת</div>
         <div class="price">₪6,900</div>
         <div class="price-note">תשלום חד־פעמי · לפני מע״מ</div>
@@ -557,7 +588,7 @@
       </div>
 
       <div class="plan reveal">
-        <h3>🛒 חנות אונליין</h3>
+        <h3><svg class="isv"><use href="#i-cart"/></svg>חנות אונליין</h3>
         <div class="for">לעסקים שמוכרים מוצרים באינטרנט</div>
         <div class="price">₪13,900</div>
         <div class="price-note">תשלום חד־פעמי · לפני מע״מ</div>
@@ -574,10 +605,10 @@
       </div>
     </div>
     <div class="maint-note reveal">
-      🛡️ <b>חבילת ליווי ותחזוקה — ₪190/חודש:</b> אחסון מהיר, אבטחה וגיבויים, עדכוני תוכן קטנים ותמיכה בוואטסאפ. אפשר לצרף לכל מסלול, בלי התחייבות.
+      <svg class="isv"><use href="#i-shield"/></svg> <b>חבילת ליווי ותחזוקה — ₪190/חודש:</b> אחסון מהיר, אבטחה וגיבויים, עדכוני תוכן קטנים ותמיכה בוואטסאפ. אפשר לצרף לכל מסלול, בלי התחייבות.
     </div>
     <div class="maint-note reveal">
-      🤖 <b>צ'אט בוט AI לאתר — מ־₪2,400 הקמה:</b> נציג וירטואלי שמכיר את העסק שלכם לעומק ועונה ללקוחות 24/7 — שאלות, מחירים, קביעת פגישות. מאובטח, בלי שליחת מידע רגיש לגורמים חיצוניים. רוצים לראות איך זה מרגיש? דברו עם הבוט שבפינת המסך 👇
+      <svg class="isv"><use href="#i-bot"/></svg> <b>צ'אט בוט AI לאתר — מ־₪2,400 הקמה:</b> נציג וירטואלי שמכיר את העסק שלכם לעומק ועונה ללקוחות 24/7 — שאלות, מחירים, קביעת פגישות. מאובטח, בלי שליחת מידע רגיש לגורמים חיצוניים. רוצים לראות איך זה מרגיש? דברו עם הבוט שבפינת המסך.
     </div>
   </div>
 </section>
@@ -594,9 +625,9 @@
       <div class="calc-panel reveal">
         <label class="group-label">איזה אתר אתם צריכים?</label>
         <div class="seg" id="type-seg">
-          <button data-type="landing" data-base="2900"><span class="seg-ic">🚀</span>דף נחיתה</button>
-          <button data-type="business" data-base="6900" class="on"><span class="seg-ic">🏢</span>אתר תדמית</button>
-          <button data-type="shop" data-base="13900"><span class="seg-ic">🛒</span>חנות אונליין</button>
+          <button data-type="landing" data-base="2900"><span class="seg-ic"><svg class="isv"><use href="#i-rocket"/></svg></span>דף נחיתה</button>
+          <button data-type="business" data-base="6900" class="on"><span class="seg-ic"><svg class="isv"><use href="#i-building"/></svg></span>אתר תדמית</button>
+          <button data-type="shop" data-base="13900"><span class="seg-ic"><svg class="isv"><use href="#i-cart"/></svg></span>חנות אונליין</button>
         </div>
 
         <label class="group-label" id="pages-label">כמה עמודים? <span style="color:var(--muted);font-weight:400;font-size:.85rem">(מעבר ל־6 הראשונים: ‎₪450 לעמוד)</span></label>
@@ -613,7 +644,7 @@
           <label class="extra"><input type="checkbox" value="700" data-name="בלוג / מערכת מאמרים"><span class="box">✓</span>בלוג / מערכת מאמרים<span class="xprice">‎+₪700</span></label>
           <label class="extra"><input type="checkbox" value="900" data-name="אנימציות ואפקטים מתקדמים"><span class="box">✓</span>אנימציות ואפקטים<span class="xprice">‎+₪900</span></label>
           <label class="extra"><input type="checkbox" value="600" data-name="חיבור CRM / ניוזלטר"><span class="box">✓</span>חיבור CRM / ניוזלטר<span class="xprice">‎+₪600</span></label>
-          <label class="extra" style="grid-column:1/-1"><input type="checkbox" value="2400" data-name="צ'אט בוט AI לאתר"><span class="box">✓</span>🤖 צ'אט בוט AI — נציג וירטואלי שעונה ללקוחות 24/7<span class="xprice">‎+₪2,400</span></label>
+          <label class="extra" style="grid-column:1/-1"><input type="checkbox" value="2400" data-name="צ'אט בוט AI לאתר"><span class="box">✓</span><svg class="isv" style="color:var(--accent2)"><use href="#i-bot"/></svg> צ'אט בוט AI — נציג וירטואלי שעונה ללקוחות 24/7<span class="xprice">‎+₪2,400</span></label>
         </div>
 
         <label class="group-label">ליווי חודשי</label>
@@ -646,7 +677,7 @@
       <div class="step reveal"><h3>הצעה וסגירה</h3><p>הצעת מחיר מסודרת עם כל מה שכלול. חתמתם? יוצאים לדרך.</p><span class="dur">יום אחד</span></div>
       <div class="step reveal"><h3>עיצוב</h3><p>סקיצת עיצוב מותאמת למותג שלכם, עם סבב תיקונים עד שאתם מרוצים.</p><span class="dur">3–5 ימים</span></div>
       <div class="step reveal"><h3>בנייה</h3><p>פיתוח האתר, חיבור טפסים ומערכות, בדיקות מובייל ומהירות.</p><span class="dur">5–10 ימים</span></div>
-      <div class="step reveal"><h3>עלייה לאוויר</h3><p>חיבור דומיין, הטמעת אנליטיקס והדרכה מלאה. האתר שלכם — בידיים שלכם.</p><span class="dur">יום אחד 🎉</span></div>
+      <div class="step reveal"><h3>עלייה לאוויר</h3><p>חיבור דומיין, הטמעת אנליטיקס והדרכה מלאה. האתר שלכם — בידיים שלכם.</p><span class="dur">יום אחד</span></div>
     </div>
   </div>
 </section>
@@ -658,25 +689,25 @@
         <div class="portrait-inner">
           <div class="portrait-fallback">
             <div class="initials">ע</div>
-            <span>כאן תבוא התמונה שלך (me.jpg)</span>
+            <span>כאן תבוא התמונה (me.jpg)</span>
           </div>
           <img src="me.jpg" alt="עמית מורדוב" onerror="this.remove()">
         </div>
-        <div class="badge">👨‍💻 עמית מורדוב</div>
+        <div class="badge"><svg class="isv" style="color:var(--accent)"><use href="#i-user"/></svg> עמית מורדוב</div>
       </div>
       <div class="about-text">
         <span class="sec-tag">מי מאחורי הסטודיו</span>
-        <h2>היי, אני עמית 👋</h2>
+        <h2>היי, אני עמית.</h2>
         <p>מפתח תוכנה עם <b>מעל 3 שנות ניסיון</b>, בעל <b>תואר שני במדעי המחשב</b>, וכיום עובד בתעשיית ההייטק. פיתחתי אפליקציות שחיות היום ב־App Store וב־Google Play, ואני מביא את אותה רמת גימור בדיוק לאתרים של עסקים קטנים.</p>
         <p>כשעובדים איתי — <b>מדברים ישירות עם מי שבונה</b>. בלי מתווכים, בלי "ניהול לקוחות", בלי להמתין שבוע לתשובה. אתם מספרים לי על העסק, ואני דואג שהאינטרנט יכיר אותו מהצד הכי טוב שלו.</p>
         <p>האתר הזה? גם אותו בניתי בעצמי, מאפס. זו תעודת הביקור שלי.</p>
         <div class="about-chips">
-          <span class="chip">🎓 תואר שני במדעי המחשב</span>
-          <span class="chip">💼 3+ שנות ניסיון בהייטק</span>
-          <span class="chip">⚡ מהירות ו־SEO</span>
-          <span class="chip">📱 Mobile First</span>
-          <span class="chip">🎨 עיצוב מותאם אישית</span>
-          <span class="chip">🤝 ליווי אישי</span>
+          <span class="chip"><svg class="isv"><use href="#i-grad"/></svg>תואר שני במדעי המחשב</span>
+          <span class="chip"><svg class="isv"><use href="#i-briefcase"/></svg>3+ שנות ניסיון בהייטק</span>
+          <span class="chip"><svg class="isv"><use href="#i-zap"/></svg>מהירות ו־SEO</span>
+          <span class="chip"><svg class="isv"><use href="#i-phone"/></svg>Mobile First</span>
+          <span class="chip"><svg class="isv"><use href="#i-pen"/></svg>עיצוב מותאם אישית</span>
+          <span class="chip"><svg class="isv"><use href="#i-users"/></svg>ליווי אישי</span>
         </div>
       </div>
     </div>
@@ -727,32 +758,32 @@
     <h2>מוכנים לאתר שעובד בשבילכם?</h2>
     <p>ספרו לנו על העסק בוואטסאפ או במייל — ותקבלו הצעת מחיר מסודרת תוך יום עבודה.</p>
     <div class="contact-btns">
-      <a class="btn whatsapp" id="wa-btn" href="#" target="_blank" rel="noopener">💬 דברו איתנו בוואטסאפ</a>
-      <a class="btn ghost" id="mail-btn" href="#">📧 שלחו לנו מייל</a>
+      <a class="btn whatsapp" id="wa-btn" href="#" target="_blank" rel="noopener"><svg class="isv"><use href="#i-chat"/></svg> דברו איתנו בוואטסאפ</a>
+      <a class="btn ghost" id="mail-btn" href="#"><svg class="isv"><use href="#i-mail"/></svg> שלחו לנו מייל</a>
     </div>
   </div>
 </section>
 
 <footer>
   <span>© 2026 בונה סטודיו · בניית אתרים לעסקים</span>
-  <span>נבנה באהבה — וכן, גם את האתר הזה בנינו בעצמנו 😉</span>
+  <span>נבנה בקפידה — וכן, גם את האתר הזה בנינו בעצמנו</span>
 </footer>
 
 <div id="chat-panel" dir="rtl" role="dialog" aria-label="צ'אט עם בוני">
   <div class="chat-head">
-    <div class="avatar">🤖</div>
+    <div class="avatar"><svg class="isv" style="color:#06240f;font-size:1.3rem"><use href="#i-bot"/></svg></div>
     <div><b>בוני — העוזר של הסטודיו</b><small>זמין עכשיו · עונה רק על ענייני האתר</small></div>
   </div>
   <div class="chat-msgs" id="chat-msgs"></div>
   <div class="chat-chips" id="chat-chips"></div>
   <div class="chat-input">
     <input id="chat-input" type="text" placeholder="שאלו אותי על מחירים, מסלולים, זמנים…" maxlength="200" autocomplete="off">
-    <button id="chat-send" aria-label="שליחה">➤</button>
+    <button id="chat-send" aria-label="שליחה"><svg class="isv" style="transform:scaleX(-1)"><use href="#i-send"/></svg></button>
   </div>
-  <div class="chat-secure">🔒 הבוט רץ כולו בדפדפן שלכם — שום מידע לא נשלח לשרת חיצוני</div>
+  <div class="chat-secure"><svg class="isv"><use href="#i-lock"/></svg> הבוט רץ כולו בדפדפן שלכם — שום מידע לא נשלח לשרת חיצוני</div>
 </div>
 <button id="chat-fab" aria-label="פתיחת צ'אט">
-  <span class="bot-ic">🤖</span><span class="close-ic">✕</span>
+  <span class="bot-ic"><svg class="isv"><use href="#i-bot"/></svg></span><span class="close-ic"><svg class="isv"><use href="#i-close"/></svg></span>
 </button>
 
 <script>
@@ -764,7 +795,7 @@ const CONTACT = {
 /* ============================================= */
 
 // contact buttons
-const waText = encodeURIComponent('היי! אשמח לקבל הצעת מחיר לאתר לעסק שלי 🙂');
+const waText = encodeURIComponent('היי! אשמח לקבל הצעת מחיר לאתר לעסק שלי');
 document.getElementById('wa-btn').href = `https://wa.me/${CONTACT.phone}?text=${waText}`;
 document.getElementById('mail-btn').href = `mailto:${CONTACT.email}?subject=${encodeURIComponent('הצעת מחיר לאתר')}`;
 
@@ -912,7 +943,7 @@ function calc(){
   const summary = lines.map(([n,v]) => `• ${n} — ${nis(v)}`).join('\n') +
     `\nסה״כ: ${nis(total)}` + (maint.checked ? '\n+ ליווי חודשי ₪190' : '');
   document.getElementById('wa-btn').href =
-    `https://wa.me/${CONTACT.phone}?text=${encodeURIComponent('היי! בניתי הצעה במחשבון באתר:\n' + summary + '\nאשמח שנדבר 🙂')}`;
+    `https://wa.me/${CONTACT.phone}?text=${encodeURIComponent('היי! בניתי הצעה במחשבון באתר:\n' + summary + '\nאשמח שנדבר')}`;
 }
 calc();
 
@@ -921,46 +952,46 @@ calc();
 // ---------- chatbot: closed knowledge base, runs 100% in-browser ----------
 const KB = [
   {keys:['שלום','היי','הי','אהלן','בוקר','ערב','מה נשמע','מה קורה'],
-   a:'היי! 👋 אני בוני, העוזר של הסטודיו. אני פה לענות על כל שאלה על בניית אתרים, מחירים וזמנים. מה מעניין אתכם?',
+   a:'היי! אני בוני, העוזר של הסטודיו. אני פה לענות על כל שאלה על בניית אתרים, מחירים וזמנים. מה מעניין אתכם?',
    chips:['כמה עולה אתר?','אילו מסלולים יש?','כמה זמן זה לוקח?']},
   {keys:['מחיר','עולה','עלות','כמה','תמחור','כסף','תקציב','שקל'],
-   a:'המחירים שלנו שקופים לגמרי (לפני מע״מ):\n🚀 דף נחיתה — ₪2,900\n🏢 אתר תדמית — ₪6,900\n🛒 חנות אונליין — ₪13,900\n\nרוצים מחיר מדויק לצרכים שלכם? נסו את מחשבון המחיר באתר — בלי להשאיר פרטים.',
+   a:'המחירים שלנו שקופים לגמרי (לפני מע״מ):\n• דף נחיתה — ₪2,900\n• אתר תדמית — ₪6,900\n• חנות אונליין — ₪13,900\n\nרוצים מחיר מדויק לצרכים שלכם? נסו את מחשבון המחיר באתר — בלי להשאיר פרטים.',
    chips:['מה כלול באתר תדמית?','מה זה חבילת הליווי?','צ\'אט בוט לעסק שלי']},
   {keys:['מסלול','מסלולים','חבילות','אפשרויות','סוגי אתרים'],
-   a:'יש לנו שלושה מסלולים:\n🚀 דף נחיתה (₪2,900) — עמוד אחד ממוקד לקמפיינים.\n🏢 אתר תדמית (₪6,900) — עד 6 עמודים, תוכן ו־SEO. הכי פופולרי!\n🛒 חנות אונליין (₪13,900) — מכירות עם סליקה ומשלוחים.\n\nולכל מסלול אפשר להוסיף תוספות כמו שפה נוספת, בלוג או צ\'אט בוט AI.',
+   a:'יש לנו שלושה מסלולים:\n• דף נחיתה (₪2,900) — עמוד אחד ממוקד לקמפיינים.\n• אתר תדמית (₪6,900) — עד 6 עמודים, תוכן ו־SEO. הכי פופולרי.\n• חנות אונליין (₪13,900) — מכירות עם סליקה ומשלוחים.\n\nולכל מסלול אפשר להוסיף תוספות כמו שפה נוספת, בלוג או צ\'אט בוט AI.',
    chips:['כמה זמן זה לוקח?','מה זה הצ\'אט בוט?']},
   {keys:['נחיתה','קמפיין','לנדינג','landing'],
-   a:'דף נחיתה — ₪2,900: עמוד אחד בעיצוב אישי, מותאם מובייל, עם טופס לידים, חיבור וואטסאפ ופיקסלים לפרסום ממומן. באוויר תוך 7 ימים. מושלם לקמפיינים והשקות! 🚀'},
+   a:'דף נחיתה — ₪2,900: עמוד אחד בעיצוב אישי, מותאם מובייל, עם טופס לידים, חיבור וואטסאפ ופיקסלים לפרסום ממומן. באוויר תוך 7 ימים. מושלם לקמפיינים והשקות.'},
   {keys:['תדמית','עסקי','אודות'],
-   a:'אתר תדמית — ₪6,900: עד 6 עמודים בעיצוב ייחודי, כתיבת תוכן בסיסית, SEO טכני מלא, גלריה והמלצות, חיבור לאנליטיקס — והדרכה כדי שתוכלו לנהל הכל לבד. באוויר תוך 14 ימים. 🏢'},
+   a:'אתר תדמית — ₪6,900: עד 6 עמודים בעיצוב ייחודי, כתיבת תוכן בסיסית, SEO טכני מלא, גלריה והמלצות, חיבור לאנליטיקס — והדרכה כדי שתוכלו לנהל הכל לבד. באוויר תוך 14 ימים.'},
   {keys:['חנות','מכירות','מוצרים','סליקה','איקומרס','ecommerce','קניות'],
-   a:'חנות אונליין — ₪13,900: חנות מלאה עם עגלה וסליקה, עד 30 מוצרים ראשונים, חיבור משלוחים וחשבוניות, קופונים ומועדון לקוחות. באוויר תוך 21 ימים. 🛒'},
+   a:'חנות אונליין — ₪13,900: חנות מלאה עם עגלה וסליקה, עד 30 מוצרים ראשונים, חיבור משלוחים וחשבוניות, קופונים ומועדון לקוחות. באוויר תוך 21 ימים.'},
   {keys:['בוט','צאט','צ\'אט','ai','בינה','רובוט','נציג'],
-   a:'צ\'אט בוט AI לעסק שלכם — בדיוק כמוני! 🤖\nנציג וירטואלי שעונה ללקוחות 24/7 על השירותים והמחירים שלכם.\n\n💰 מ־₪2,400 הקמה.\n🔒 מאובטח: עונה רק מתוך בסיס ידע סגור שאתם מאשרים, בלי לשלוח מידע רגיש לגורמים חיצוניים.',
+   a:'צ\'אט בוט AI לעסק שלכם — בדיוק כמוני.\nנציג וירטואלי שעונה ללקוחות 24/7 על השירותים והמחירים שלכם.\n\n• מ־₪2,400 הקמה.\n• מאובטח: עונה רק מתוך בסיס ידע סגור שאתם מאשרים, בלי לשלוח מידע רגיש לגורמים חיצוניים.',
    chips:['כמה עולה אתר?','דברו איתי בוואטסאפ']},
   {keys:['זמן','לוקח','מתי','מהר','תוך כמה','deadline','דדליין'],
-   a:'מהרגע שיש לנו את החומרים שלכם:\n🚀 דף נחיתה — עד 7 ימים\n🏢 אתר תדמית — עד 14 ימים\n🛒 חנות אונליין — עד 21 ימים ⏱️'},
+   a:'מהרגע שיש לנו את החומרים שלכם:\n• דף נחיתה — עד 7 ימים\n• אתר תדמית — עד 14 ימים\n• חנות אונליין — עד 21 ימים'},
   {keys:['תהליך','שלבים','איך זה עובד','עובדים'],
-   a:'התהליך פשוט: 1️⃣ שיחת אפיון (30 דק׳) → 2️⃣ הצעת מחיר וסגירה → 3️⃣ עיצוב עם סבבי תיקונים → 4️⃣ בנייה ובדיקות → 5️⃣ עלייה לאוויר והדרכה מלאה 🎉'},
+   a:'התהליך פשוט: שיחת אפיון (30 דק׳) ← הצעת מחיר וסגירה ← עיצוב עם סבבי תיקונים ← בנייה ובדיקות ← עלייה לאוויר והדרכה מלאה.'},
   {keys:['תחזוקה','ליווי','אחסון','חודשי','שוטף'],
-   a:'חבילת ליווי ותחזוקה — ₪190/חודש: אחסון מהיר, אבטחה וגיבויים, עדכוני תוכן קטנים ותמיכה שוטפת בוואטסאפ. בלי התחייבות — אפשר להפסיק מתי שרוצים. 🛡️'},
+   a:'חבילת ליווי ותחזוקה — ₪190/חודש: אחסון מהיר, אבטחה וגיבויים, עדכוני תוכן קטנים ותמיכה שוטפת בוואטסאפ. בלי התחייבות — אפשר להפסיק מתי שרוצים.'},
   {keys:['דומיין','כתובת','domain'],
-   a:'אנחנו מלווים אתכם ברכישת דומיין על שמכם (כ־80–100 ₪ לשנה לרשם) ומגדירים הכל. חשוב לנו: הדומיין תמיד בבעלותכם, לא שלנו. 🌐'},
+   a:'אנחנו מלווים אתכם ברכישת דומיין על שמכם (כ־80–100 ₪ לשנה לרשם) ומגדירים הכל. חשוב לנו: הדומיין תמיד בבעלותכם, לא שלנו.'},
   {keys:['גוגל','קידום','seo','חיפוש'],
-   a:'כל אתר נבנה עם SEO טכני מלא — מבנה נכון, מהירות, מובייל ומפת אתר — הבסיס להופיע בגוגל. קידום אורגני שוטף זה שירות נפרד שנשמח לדבר עליו. 📈'},
+   a:'כל אתר נבנה עם SEO טכני מלא — מבנה נכון, מהירות, מובייל ומפת אתר — הבסיס להופיע בגוגל. קידום אורגני שוטף זה שירות נפרד שנשמח לדבר עליו.'},
   {keys:['עדכן','לעדכן','לבד','ניהול','עריכה'],
-   a:'כן! כל אתר נמסר עם הדרכה מוקלטת וגישה מלאה למערכת הניהול — תוכלו לעדכן טקסטים, תמונות ומוצרים לבד. ואם אין זמן, חבילת הליווי כוללת עדכונים קטנים על חשבוננו. ✏️'},
+   a:'כן. כל אתר נמסר עם הדרכה מוקלטת וגישה מלאה למערכת הניהול — תוכלו לעדכן טקסטים, תמונות ומוצרים לבד. ואם אין זמן, חבילת הליווי כוללת עדכונים קטנים על חשבוננו.'},
   {keys:['תיקונים','מרוצה','עיצוב','שינויים','מקדמה','החזר'],
-   a:'שלב העיצוב כולל סבבי תיקונים עד שאתם מרוצים — לא בונים לפני שאישרתם את הסקיצה. ואם אחרי האפיון תרגישו שזה לא מתאים, המקדמה חוזרת אליכם. 🎨'},
+   a:'שלב העיצוב כולל סבבי תיקונים עד שאתם מרוצים — לא בונים לפני שאישרתם את הסקיצה. ואם אחרי האפיון תרגישו שזה לא מתאים, המקדמה חוזרת אליכם.'},
   {keys:['מי אתה','עמית','מי בונה','סטודיו','עליכם','מי אתם'],
-   a:'מאחורי הסטודיו עומד עמית מורדוב — מפתח תוכנה עם מעל 3 שנות ניסיון, תואר שני במדעי המחשב, וכיום עובד בהייטק. כשעובדים איתנו מדברים ישירות עם מי שבונה, בלי מתווכים. 👨‍💻'},
+   a:'מאחורי הסטודיו עומד עמית מורדוב — מפתח תוכנה עם מעל 3 שנות ניסיון, תואר שני במדעי המחשב, וכיום עובד בהייטק. כשעובדים איתנו מדברים ישירות עם מי שבונה, בלי מתווכים.'},
   {keys:['קשר','טלפון','וואטסאפ','whatsapp','מייל','לדבר','פגישה','להתקשר'],
-   a:'בשמחה! הכי מהיר — וואטסאפ: לחצו על הכפתור הירוק למטה באתר 💬 או כתבו למייל. עונים תוך יום עבודה.',
+   a:'בשמחה! הכי מהיר — וואטסאפ: לחצו על הכפתור הירוק למטה באתר, או כתבו למייל. עונים תוך יום עבודה.',
    chips:['דברו איתי בוואטסאפ']},
   {keys:['תודה','מעולה','אחלה','סבבה','מגניב','תותח'],
-   a:'בכיף! 💚 אם יש עוד שאלות אני כאן, ואם בא לכם לדבר עם עמית — הוואטסאפ פתוח.'},
+   a:'בכיף! אם יש עוד שאלות אני כאן, ואם בא לכם לדבר עם עמית — הוואטסאפ פתוח.'},
 ];
-const OFFTOPIC = 'אני עוזר ממוקד 🤖 — עונה רק על שאלות שקשורות לסטודיו: מחירים, מסלולים, זמנים ותהליך העבודה. לכל שאלה אחרת, עמית ישמח לענות בוואטסאפ!';
+const OFFTOPIC = 'אני עוזר ממוקד — עונה רק על שאלות שקשורות לסטודיו: מחירים, מסלולים, זמנים ותהליך העבודה. לכל שאלה אחרת, עמית ישמח לענות בוואטסאפ!';
 const chatMsgs = document.getElementById('chat-msgs');
 const chatChips = document.getElementById('chat-chips');
 const chatInput = document.getElementById('chat-input');
@@ -972,7 +1003,7 @@ function answer(q){
   const n = norm(q);
   if (n.includes('וואטסאפ') && (n.includes('דבר') || n.includes('שלח'))) {
     window.open(document.getElementById('wa-btn').href, '_blank', 'noopener');
-    return {a:'פתחתי לכם את הוואטסאפ 💬 מחכים לכם שם!'};
+    return {a:'פתחתי לכם את הוואטסאפ — מחכים לכם שם!'};
   }
   let best = null, bestScore = 0;
   for (const item of KB) {
@@ -1028,7 +1059,7 @@ chatFab.addEventListener('click', () => {
   if (open && !chatStarted) {
     chatStarted = true;
     setTimeout(() => {
-      addMsg('היי! אני בוני 🤖 העוזר של הסטודיו.\nשאלו אותי על מחירים, מסלולים וזמנים — או לחצו על אחת השאלות למטה.', 'bot');
+      addMsg('היי! אני בוני, העוזר של הסטודיו.\nשאלו אותי על מחירים, מסלולים וזמנים — או לחצו על אחת השאלות למטה.', 'bot');
       setChips(['כמה עולה אתר?','אילו מסלולים יש?','כמה זמן זה לוקח?','מה זה הצ\'אט בוט?']);
     }, 350);
   }
