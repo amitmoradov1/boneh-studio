@@ -365,7 +365,7 @@
   }
   .portrait-fallback span{color:var(--muted);font-size:.8rem}
   .portrait .badge{
-    position:absolute;bottom:-14px;inset-inline-start:-14px;
+    position:absolute;bottom:-14px;inset-inline-start:-14px;z-index:3;   /* תיקון: התג מעל התמונה (לתמונה z-index:2) */
     background:var(--card);border:1px solid var(--line);border-radius:999px;
     padding:8px 18px;font-size:.85rem;font-weight:700;box-shadow:var(--shadow);
     display:flex;align-items:center;gap:8px;transform:rotate(2.5deg);
