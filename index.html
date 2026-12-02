@@ -71,7 +71,25 @@
   .btn:hover{transform:translateY(-2px);background:#5ef092;box-shadow:0 10px 32px rgba(74,222,128,.35)}
   .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line);box-shadow:none}
   .btn.ghost:hover{background:var(--card);border-color:rgba(148,180,255,.3)}
-  @media(max-width:760px){.nav-links a:not(.btn){display:none}}
+  .nav-toggle{display:none;background:none;border:1px solid var(--line);border-radius:10px;width:42px;height:42px;color:var(--text);cursor:pointer;place-items:center;font-size:1.3rem}
+  @media(max-width:760px){
+    .nav-toggle{display:grid}
+    .nav-links{
+      position:absolute;top:100%;right:0;left:0;display:none;flex-direction:column;align-items:stretch;gap:0;
+      background:rgba(11,15,20,.97);border-bottom:1px solid var(--line);padding:6px clamp(16px,5vw,64px) 16px;
+    }
+    .nav-links.open{display:flex}
+    .nav-links a{padding:12px 0;font-size:1rem}
+    .nav-links a.btn{justify-content:center;margin-top:8px;padding:12px 24px}
+  }
+  .skip{position:absolute;top:-60px;right:12px;z-index:300;background:var(--accent);color:#06240f;font-weight:700;padding:10px 18px;border-radius:10px;text-decoration:none}
+  .skip:focus{top:12px}
+  a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent2) !important;outline-offset:2px}
+  .extra:has(input:focus-visible){outline:2px solid var(--accent2);outline-offset:2px}
+  @media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
+    .reveal{opacity:1;transform:none}
+  }
 
   /* ---------- hero ---------- */
   header{
@@ -208,7 +226,7 @@
   .plan ul{list-style:none;margin-bottom:28px;flex:1}
   .plan li{padding:7px 0;font-size:.93rem;color:#cfdbee;display:flex;gap:10px;align-items:flex-start}
   .plan li::before{content:'✓';color:var(--accent);font-weight:900;flex-shrink:0}
-  .plan li.no{color:#64748b}
+  .plan li.no{color:#94a3b8}
   .plan li.no::before{content:'—';color:#475569}
   .maint-note{
     margin-top:26px;text-align:center;color:var(--muted);font-size:.92rem;
@@ -255,7 +273,8 @@
   }
   .extra:hover{border-color:rgba(148,180,255,.3)}
   .extra.on{background:rgba(96,165,250,.12);border-color:var(--accent2)}
-  .extra input{display:none}
+  .extra{position:relative}
+  .extra input{position:absolute;opacity:0;width:1px;height:1px}   /* נשאר נגיש למקלדת */
   .extra .box{
     width:19px;height:19px;border-radius:6px;border:2px solid var(--muted);
     display:grid;place-items:center;font-size:.7rem;color:#06240f;flex-shrink:0;transition:all .2s;
@@ -283,7 +302,7 @@
   .quote .monthly{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:.88rem;color:var(--muted)}
   .quote .monthly b{color:var(--text)}
   .quote .btn{width:100%;justify-content:center;margin-top:22px}
-  .quote .disclaimer{font-size:.72rem;color:#64748b;margin-top:12px;text-align:center}
+  .quote .disclaimer{font-size:.72rem;color:#94a3b8;margin-top:12px;text-align:center}
 
   /* ---------- process ---------- */
   #process{background:var(--bg2)}
@@ -384,7 +403,8 @@
 
   /* ---------- lead form ---------- */
   .lead-form{text-align:start;max-width:560px;margin:0 auto 26px;display:grid;gap:18px}
-  .lead-form .fld{display:grid;gap:8px}
+  .lead-form .fld{display:grid;gap:8px;border:0;min-width:0}
+  .lead-form legend{padding:0;margin-bottom:8px}
   .lead-form .lbl{font-weight:600;font-size:.9rem}
   .lead-form .lbl small{color:var(--muted);font-weight:400}
   .lead-form input[type=text],.lead-form input[type=tel]{
@@ -392,7 +412,7 @@
     padding:12px 14px;color:var(--text);font-family:inherit;font-size:.95rem;outline:none;transition:border-color .2s;
   }
   .lead-form input[type=text]:focus,.lead-form input[type=tel]:focus{border-color:var(--accent2)}
-  .lead-form input::placeholder{color:#64748b}
+  .lead-form input::placeholder{color:#94a3b8}
   .pick{display:flex;flex-wrap:wrap;gap:8px}
   .pick label{cursor:pointer;position:relative}
   .pick input{position:absolute;opacity:0;pointer-events:none}
@@ -410,7 +430,7 @@
   .lead-status{font-size:.9rem;text-align:center;min-height:1.5em;font-weight:600}
   .lead-status.ok{color:var(--accent)}
   .lead-status.err{color:#f87171}
-  .lead-note{font-size:.74rem;color:#64748b;text-align:center}
+  .lead-note{font-size:.74rem;color:#94a3b8;text-align:center}
   .or-sep{color:var(--muted);font-size:.85rem;margin-bottom:16px}
   .hp{display:none}
 
@@ -479,7 +499,7 @@
   }
   .chat-input button:hover{background:#5ef092}
   .chat-secure{
-    text-align:center;font-size:.68rem;color:#64748b;padding:6px 14px 10px;background:var(--card);
+    text-align:center;font-size:.68rem;color:#94a3b8;padding:6px 14px 10px;background:var(--card);
   }
 
   footer{
@@ -513,9 +533,12 @@
 <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-3.5 3.6-6 8-6s8 2.5 8 6"/></symbol>
 </defs></svg>
 
-<nav id="nav">
+<a class="skip" href="#main">דילוג לתוכן הראשי</a>
+
+<nav id="nav" aria-label="ניווט ראשי">
   <a class="logo" href="#"><span class="brick">ק</span> קליק סטודיו</a>
-  <div class="nav-links">
+  <button class="nav-toggle" id="nav-toggle" type="button" aria-label="תפריט" aria-expanded="false" aria-controls="nav-links"><svg class="isv" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <div class="nav-links" id="nav-links">
     <a href="#services">שירותים</a>
     <a href="#pricing">מסלולים</a>
     <a href="#calculator">מחשבון מחיר</a>
@@ -527,10 +550,10 @@
 </nav>
 
 <header>
-  <canvas id="grid-canvas"></canvas>
+  <canvas id="grid-canvas" aria-hidden="true"></canvas>
   <div class="hero-inner">
     <div>
-      <span class="eyebrow"><span class="dot"></span> מקבלים פרויקטים חדשים לדצמבר</span>
+      <span class="eyebrow"><span class="dot"></span> מקבלים פרויקטים חדשים</span>
       <h1>האתר של העסק שלכם,<br><span class="grad">בנוי כמו שצריך.</span></h1>
       <p class="hero-sub">דפי נחיתה, אתרי תדמית וחנויות אונליין — בעיצוב מותאם אישית, מהירים בטירוף ומוכנים לקידום בגוגל. מחיר שקוף מראש, אתר באוויר תוך 14 ימים.</p>
       <div class="hero-ctas">
@@ -538,14 +561,14 @@
         <a class="btn ghost" href="#pricing">צפו במסלולים</a>
       </div>
       <div class="trust">
-        <div><b data-count="80">0</b><span>אתרים באוויר</span></div>
+        <div><b data-count="3" data-suffix="+">0</b><span>שנות ניסיון בפיתוח</span></div>
         <div><b data-count="14">0</b><span>ימים עד עלייה לאוויר</span></div>
-        <div><b data-count="100">0</b><span>% שקיפות במחיר</span></div>
+        <div><b data-count="100" data-suffix="%">0</b><span>שקיפות במחיר</span></div>
       </div>
     </div>
 
     <div class="browser-wrap">
-      <div class="browser">
+      <div class="browser" aria-hidden="true">
         <div class="browser-bar">
           <span class="b-dot" style="background:#f87171"></span>
           <span class="b-dot" style="background:#fbbf24"></span>
@@ -559,6 +582,7 @@
   </div>
 </header>
 
+<main id="main" tabindex="-1">
 <section id="services">
   <div class="wrap">
     <div class="sec-head reveal">
@@ -587,8 +611,8 @@
       <div class="plan reveal">
         <h3><svg class="isv"><use href="#i-rocket"/></svg>דף נחיתה</h3>
         <div class="for">לקמפיינים, השקות ועסקים בתחילת הדרך</div>
-        <div class="price">₪2,900</div>
-        <div class="price-note">תשלום חד־פעמי · לפני מע״מ</div>
+        <div class="price">₪3,422</div>
+        <div class="price-note">תשלום חד־פעמי · כולל מע״מ</div>
         <ul>
           <li>עמוד אחד בעיצוב מותאם אישית</li>
           <li>מותאם מושלם למובייל</li>
@@ -605,8 +629,8 @@
         <span class="flag">הכי פופולרי</span>
         <h3><svg class="isv"><use href="#i-building"/></svg>אתר תדמית</h3>
         <div class="for">לעסקים שרוצים נוכחות רצינית ברשת</div>
-        <div class="price">₪6,900</div>
-        <div class="price-note">תשלום חד־פעמי · לפני מע״מ</div>
+        <div class="price">₪8,142</div>
+        <div class="price-note">תשלום חד־פעמי · כולל מע״מ</div>
         <ul>
           <li>עד 6 עמודים בעיצוב ייחודי</li>
           <li>כתיבת תוכן שיווקי בסיסית</li>
@@ -622,8 +646,8 @@
       <div class="plan reveal">
         <h3><svg class="isv"><use href="#i-cart"/></svg>חנות אונליין</h3>
         <div class="for">לעסקים שמוכרים מוצרים באינטרנט</div>
-        <div class="price">₪13,900</div>
-        <div class="price-note">תשלום חד־פעמי · לפני מע״מ</div>
+        <div class="price">₪16,402</div>
+        <div class="price-note">תשלום חד־פעמי · כולל מע״מ</div>
         <ul>
           <li>חנות מלאה עם עגלה וסליקה</li>
           <li>העלאת עד 30 מוצרים ראשונים</li>
@@ -637,10 +661,10 @@
       </div>
     </div>
     <div class="maint-note reveal">
-      <svg class="isv"><use href="#i-shield"/></svg> <b>חבילת ליווי ותחזוקה — ₪190/חודש:</b> אחסון מהיר, אבטחה וגיבויים, עדכוני תוכן קטנים ותמיכה בוואטסאפ. אפשר לצרף לכל מסלול, בלי התחייבות.
+      <svg class="isv"><use href="#i-shield"/></svg> <b>חבילת ליווי ותחזוקה — ₪224/חודש:</b> אחסון מהיר, אבטחה וגיבויים, עדכוני תוכן קטנים ותמיכה בוואטסאפ. אפשר לצרף לכל מסלול, בלי התחייבות.
     </div>
     <div class="maint-note reveal">
-      <svg class="isv"><use href="#i-bot"/></svg> <b>צ'אט בוט AI לאתר — מ־₪2,400 הקמה:</b> נציג וירטואלי שמכיר את העסק שלכם לעומק ועונה ללקוחות 24/7 — שאלות, מחירים, קביעת פגישות. מאובטח, בלי שליחת מידע רגיש לגורמים חיצוניים. רוצים לראות איך זה מרגיש? דברו עם הבוט שבפינת המסך.
+      <svg class="isv"><use href="#i-bot"/></svg> <b>צ'אט בוט AI לאתר — מ־₪2,832 הקמה:</b> נציג וירטואלי שמכיר את העסק שלכם לעומק ועונה ללקוחות 24/7 — שאלות, מחירים, קביעת פגישות. מאובטח, בלי שליחת מידע רגיש לגורמים חיצוניים. רוצים לראות איך זה מרגיש? דברו עם הבוט שבפינת המסך.
     </div>
   </div>
 </section>
@@ -655,14 +679,14 @@
 
     <div class="calc">
       <div class="calc-panel reveal">
-        <label class="group-label">איזה אתר אתם צריכים?</label>
-        <div class="seg" id="type-seg">
-          <button data-type="landing" data-base="2900"><span class="seg-ic"><svg class="isv"><use href="#i-rocket"/></svg></span>דף נחיתה</button>
-          <button data-type="business" data-base="6900" class="on"><span class="seg-ic"><svg class="isv"><use href="#i-building"/></svg></span>אתר תדמית</button>
-          <button data-type="shop" data-base="13900"><span class="seg-ic"><svg class="isv"><use href="#i-cart"/></svg></span>חנות אונליין</button>
+        <label class="group-label" id="type-label">איזה אתר אתם צריכים?</label>
+        <div class="seg" id="type-seg" role="group" aria-labelledby="type-label">
+          <button type="button" aria-pressed="false" data-type="landing" data-base="3422"><span class="seg-ic"><svg class="isv"><use href="#i-rocket"/></svg></span>דף נחיתה</button>
+          <button type="button" aria-pressed="true" data-type="business" data-base="8142" class="on"><span class="seg-ic"><svg class="isv"><use href="#i-building"/></svg></span>אתר תדמית</button>
+          <button type="button" aria-pressed="false" data-type="shop" data-base="16402"><span class="seg-ic"><svg class="isv"><use href="#i-cart"/></svg></span>חנות אונליין</button>
         </div>
 
-        <label class="group-label" id="pages-label">כמה עמודים? <span style="color:var(--muted);font-weight:400;font-size:.85rem">(מעבר ל־6 הראשונים: ‎₪450 לעמוד)</span></label>
+        <label class="group-label" id="pages-label" for="pages">כמה עמודים? <span style="color:var(--muted);font-weight:400;font-size:.85rem">(מעבר ל־6 הראשונים: ‎₪531 לעמוד)</span></label>
         <div class="slider-row" id="pages-row">
           <input type="range" id="pages" min="1" max="20" value="6">
           <div class="pages-num"><span id="pages-val">6</span> עמודים</div>
@@ -670,29 +694,29 @@
 
         <label class="group-label">תוספות שוות</label>
         <div class="extras" id="extras">
-          <label class="extra"><input type="checkbox" value="900" data-name="כתיבת תוכן מקצועית"><span class="box">✓</span>כתיבת תוכן מקצועית<span class="xprice">‎+₪900</span></label>
-          <label class="extra"><input type="checkbox" value="1100" data-name="קידום SEO מתקדם"><span class="box">✓</span>קידום SEO מתקדם<span class="xprice">‎+₪1,100</span></label>
-          <label class="extra"><input type="checkbox" value="1200" data-name="שפה נוספת (אנגלית)"><span class="box">✓</span>שפה נוספת (אנגלית)<span class="xprice">‎+₪1,200</span></label>
-          <label class="extra"><input type="checkbox" value="700" data-name="בלוג / מערכת מאמרים"><span class="box">✓</span>בלוג / מערכת מאמרים<span class="xprice">‎+₪700</span></label>
-          <label class="extra"><input type="checkbox" value="900" data-name="אנימציות ואפקטים מתקדמים"><span class="box">✓</span>אנימציות ואפקטים<span class="xprice">‎+₪900</span></label>
-          <label class="extra"><input type="checkbox" value="600" data-name="חיבור CRM / ניוזלטר"><span class="box">✓</span>חיבור CRM / ניוזלטר<span class="xprice">‎+₪600</span></label>
-          <label class="extra" style="grid-column:1/-1"><input type="checkbox" value="2400" data-name="צ'אט בוט AI לאתר"><span class="box">✓</span><svg class="isv" style="color:var(--accent2)"><use href="#i-bot"/></svg> צ'אט בוט AI — נציג וירטואלי שעונה ללקוחות 24/7<span class="xprice">‎+₪2,400</span></label>
+          <label class="extra"><input type="checkbox" value="1062" data-name="כתיבת תוכן מקצועית"><span class="box">✓</span>כתיבת תוכן מקצועית<span class="xprice">‎+₪1,062</span></label>
+          <label class="extra"><input type="checkbox" value="1298" data-name="קידום SEO מתקדם"><span class="box">✓</span>קידום SEO מתקדם<span class="xprice">‎+₪1,298</span></label>
+          <label class="extra"><input type="checkbox" value="1416" data-name="שפה נוספת (אנגלית)"><span class="box">✓</span>שפה נוספת (אנגלית)<span class="xprice">‎+₪1,416</span></label>
+          <label class="extra"><input type="checkbox" value="826" data-name="בלוג / מערכת מאמרים"><span class="box">✓</span>בלוג / מערכת מאמרים<span class="xprice">‎+₪826</span></label>
+          <label class="extra"><input type="checkbox" value="1062" data-name="אנימציות ואפקטים מתקדמים"><span class="box">✓</span>אנימציות ואפקטים<span class="xprice">‎+₪1,062</span></label>
+          <label class="extra"><input type="checkbox" value="708" data-name="חיבור CRM / ניוזלטר"><span class="box">✓</span>חיבור CRM / ניוזלטר<span class="xprice">‎+₪708</span></label>
+          <label class="extra" style="grid-column:1/-1"><input type="checkbox" value="2832" data-name="צ'אט בוט AI לאתר"><span class="box">✓</span><svg class="isv" style="color:var(--accent2)"><use href="#i-bot"/></svg> צ'אט בוט AI — נציג וירטואלי שעונה ללקוחות 24/7<span class="xprice">‎+₪2,832</span></label>
         </div>
 
         <label class="group-label">ליווי חודשי</label>
         <div class="extras">
-          <label class="extra" style="grid-column:1/-1"><input type="checkbox" id="maint" value="190"><span class="box">✓</span>חבילת ליווי ותחזוקה — אחסון, אבטחה, עדכונים ותמיכה<span class="xprice">‎₪190/חודש</span></label>
+          <label class="extra" style="grid-column:1/-1"><input type="checkbox" id="maint" value="224"><span class="box">✓</span>חבילת ליווי ותחזוקה — אחסון, אבטחה, עדכונים ותמיכה<span class="xprice">‎₪224/חודש</span></label>
         </div>
       </div>
 
       <div class="quote reveal">
         <h3>ההערכה שלכם</h3>
-        <div class="total" id="total">₪6,900</div>
-        <div class="range" id="range-note">טווח צפוי: ‎₪6,200–₪7,600</div>
+        <div class="total" id="total">₪8,142</div>
+        <div class="range" id="range-note">טווח צפוי: ‎₪7,300–₪9,000</div>
         <div class="quote-lines" id="quote-lines"></div>
-        <div class="monthly" id="monthly-line" style="display:none">+ ליווי חודשי: <b>₪190/חודש</b></div>
+        <div class="monthly" id="monthly-line" style="display:none">+ ליווי חודשי: <b>₪224/חודש</b></div>
         <a class="btn" id="quote-cta" href="#contact">רוצים את ההצעה הזו? דברו איתנו</a>
-        <div class="disclaimer">* הערכה ראשונית לפני מע״מ. מחיר סופי נקבע אחרי שיחת אפיון קצרה.</div>
+        <div class="disclaimer">* הערכה ראשונית, כולל מע״מ. מחיר סופי נקבע אחרי שיחת אפיון קצרה.</div>
       </div>
     </div>
   </div>
@@ -792,47 +816,44 @@
 
     <form class="lead-form" id="lead-form" novalidate>
       <div class="fld">
-        <label class="lbl" for="lf-name">שם</label>
-        <input type="text" id="lf-name" name="name" placeholder="איך קוראים לכם?" maxlength="60" autocomplete="name" required>
+        <label class="lbl" for="lf-name">שם מלא</label>
+        <input type="text" id="lf-name" name="name" maxlength="60" autocomplete="name" required>
       </div>
       <div class="fld">
-        <label class="lbl" for="lf-phone">טלפון או וואטסאפ</label>
+        <label class="lbl" for="lf-phone">מספר טלפון</label>
         <input type="tel" id="lf-phone" name="phone" placeholder="050-0000000" maxlength="20" autocomplete="tel" dir="ltr" style="text-align:right" required>
       </div>
       <div class="fld">
-        <label class="lbl" for="lf-biz">שם העסק</label>
-        <input type="text" id="lf-biz" name="business" placeholder="למשל: סטודיו לציפורניים של דנה" maxlength="80" autocomplete="organization">
+        <label class="lbl" for="lf-biz">העסק והתחום שלו <small>(רשות)</small></label>
+        <input type="text" id="lf-biz" name="business" placeholder="מסעדה, קליניקה, חנות בגדים…" maxlength="80" autocomplete="organization">
       </div>
-      <div class="fld">
-        <span class="lbl">איזה סגנון מתאים לכם?</span>
-        <div class="pick">
-          <label><input type="radio" name="style" value="נקי ומינימליסטי"><span>נקי ומינימליסטי</span></label>
-          <label><input type="radio" name="style" value="נועז ובולט"><span>נועז ובולט</span></label>
-          <label><input type="radio" name="style" value="חם ואישי"><span>חם ואישי</span></label>
-          <label><input type="radio" name="style" value="מקצועי ורציני"><span>מקצועי ורציני</span></label>
-          <label><input type="radio" name="style" value="עוד לא יודע/ת"><span>עוד לא יודע/ת</span></label>
-        </div>
-      </div>
-      <div class="fld">
-        <span class="lbl">מה מעניין אתכם?</span>
+      <fieldset class="fld">
+        <legend class="lbl">במה נוכל לעזור?</legend>
         <div class="pick">
           <label><input type="checkbox" name="interest" value="דף נחיתה"><span>דף נחיתה</span></label>
           <label><input type="checkbox" name="interest" value="אתר תדמית"><span>אתר תדמית</span></label>
           <label><input type="checkbox" name="interest" value="חנות אונליין"><span>חנות אונליין</span></label>
           <label><input type="checkbox" name="interest" value="צ'אט בוט AI"><span>צ'אט בוט AI</span></label>
           <label><input type="checkbox" name="interest" value="קידום ותחזוקה"><span>קידום ותחזוקה</span></label>
-          <label><input type="checkbox" name="interest" value="עוד לא בטוח/ה"><span>עוד לא בטוח/ה</span></label>
         </div>
-      </div>
+      </fieldset>
+      <fieldset class="fld">
+        <legend class="lbl">מתי תרצו שהאתר יעלה?</legend>
+        <div class="pick">
+          <label><input type="radio" name="timeline" value="כמה שיותר מהר"><span>כמה שיותר מהר</span></label>
+          <label><input type="radio" name="timeline" value="בחודש הקרוב"><span>בחודש הקרוב</span></label>
+          <label><input type="radio" name="timeline" value="אין לחץ"><span>אין לחץ</span></label>
+        </div>
+      </fieldset>
       <div class="fld">
-        <label class="lbl" for="lf-link">אינסטגרם או אתר <small>(לא חובה)</small></label>
-        <input type="text" id="lf-link" name="link" placeholder="@name או www.site.co.il" maxlength="120" dir="ltr" style="text-align:right">
+        <label class="lbl" for="lf-link">יש לכם כבר אתר? <small>(רשות)</small></label>
+        <input type="text" id="lf-link" name="link" placeholder="www.example.co.il" maxlength="120" dir="ltr" style="text-align:right">
       </div>
       <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <label class="consent"><input type="checkbox" name="consent" value="כן"><span>מאשרים קבלת הודעות עדכון והצעות מקליק סטודיו בוואטסאפ ובטלפון. אפשר להפסיק בכל רגע.</span></label>
-      <button class="btn" type="submit" id="lead-submit">לקבלת הצעה</button>
+      <label class="consent"><input type="checkbox" name="consent" value="כן"><span>אני מסכימ/ה לקבל מקליק סטודיו עדכונים והצעות שיווקיות בוואטסאפ, ב־SMS או בטלפון. ניתן לבטל את ההסכמה בכל עת.</span></label>
+      <button class="btn" type="submit" id="lead-submit">שלחו לי הצעת מחיר</button>
       <div class="lead-status" id="lead-status" role="status" aria-live="polite"></div>
-      <div class="lead-note">נחזור אליכם בוואטסאפ או בטלפון. הפרטים נשלחים אלינו במייל ומשמשים רק כדי לחזור אליכם. <a href="privacy.html" style="color:inherit">מדיניות פרטיות</a></div>
+      <div class="lead-note">מסירת הפרטים אינה חובה, אך בלעדיהם לא נוכל לחזור אליכם. הפרטים מועברים אלינו במייל דרך שירות FormSubmit ומשמשים רק לטיפול בפנייה. <a href="privacy.html" style="color:inherit">מדיניות פרטיות</a></div>
     </form>
 
     <div class="or-sep">או פנו אלינו ישירות:</div>
@@ -842,28 +863,31 @@
     </div>
   </div>
 </section>
+</main>
 
 <footer>
-  <span>© 2026 קליק סטודיו · בניית אתרים לעסקים · <a href="privacy.html" style="color:inherit">מדיניות פרטיות</a></span>
+  <span>© 2026 קליק סטודיו · בניית אתרים לעסקים · <a href="privacy.html" style="color:inherit">מדיניות פרטיות</a> · <a href="accessibility.html" style="color:inherit">הצהרת נגישות</a></span>
   <span>נבנה בקפידה — וכן, גם את האתר הזה בנינו בעצמנו</span>
 </footer>
 
+<aside aria-label="צ'אט עם העוזר">
 <div id="chat-panel" dir="rtl" role="dialog" aria-label="צ'אט עם קליקי">
   <div class="chat-head">
     <div class="avatar"><svg class="isv" style="color:#06240f;font-size:1.3rem"><use href="#i-bot"/></svg></div>
     <div><b>קליקי — העוזר של הסטודיו</b><small>זמין עכשיו · עונה רק על ענייני האתר</small></div>
   </div>
-  <div class="chat-msgs" id="chat-msgs"></div>
+  <div class="chat-msgs" id="chat-msgs" aria-live="polite"></div>
   <div class="chat-chips" id="chat-chips"></div>
   <div class="chat-input">
-    <input id="chat-input" type="text" placeholder="שאלו אותי על מחירים, מסלולים, זמנים…" maxlength="200" autocomplete="off">
+    <input id="chat-input" type="text" aria-label="הודעה לעוזר" placeholder="שאלו אותי על מחירים, מסלולים, זמנים…" maxlength="200" autocomplete="off">
     <button id="chat-send" aria-label="שליחה"><svg class="isv" style="transform:scaleX(-1)"><use href="#i-send"/></svg></button>
   </div>
   <div class="chat-secure"><svg class="isv"><use href="#i-lock"/></svg> הבוט רץ כולו בדפדפן שלכם — שום מידע לא נשלח לשרת חיצוני</div>
 </div>
-<button id="chat-fab" aria-label="פתיחת צ'אט">
+<button id="chat-fab" aria-label="פתיחת צ'אט" aria-expanded="false" aria-controls="chat-panel">
   <span class="bot-ic"><svg class="isv"><use href="#i-bot"/></svg></span><span class="close-ic"><svg class="isv"><use href="#i-close"/></svg></span>
 </button>
+</aside>
 
 <script>
 /* ======== עדכנו כאן את פרטי הקשר שלכם ======== */
@@ -877,6 +901,21 @@ const CONTACT = {
 const waText = encodeURIComponent('היי! אשמח לקבל הצעת מחיר לאתר לעסק שלי');
 document.getElementById('wa-btn').href = `https://wa.me/${CONTACT.phone}?text=${waText}`;
 document.getElementById('mail-btn').href = `mailto:${CONTACT.email}?subject=${encodeURIComponent('הצעת מחיר לאתר')}`;
+
+// mobile menu: כפתור תפריט לנייד (חדש)
+const navToggle = document.getElementById('nav-toggle');
+const navLinks = document.getElementById('nav-links');
+function setMenu(open){
+  navLinks.classList.toggle('open', open);
+  navToggle.setAttribute('aria-expanded', open);
+}
+navToggle.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
+navLinks.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  setMenu(false);
+  if (chatPanel.classList.contains('open')) chatFab.click();   // Escape סוגר גם את הצ'אט
+});
 
 // nav scroll state
 const nav = document.getElementById('nav');
@@ -896,7 +935,7 @@ const cio = new IntersectionObserver(es => es.forEach(e => {
   (function tick(t){
     const p = Math.min((t - t0) / 1200, 1);
     el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
-    if (p < 1) requestAnimationFrame(tick); else el.textContent = target + (target === 100 ? '%' : '+');
+    if (p < 1) requestAnimationFrame(tick); else el.textContent = target + (el.dataset.suffix || '');   // שינוי: סיומת לפי data-suffix
   })(t0);
 }), {threshold:.6});
 document.querySelectorAll('[data-count]').forEach(el => cio.observe(el));
@@ -960,16 +999,16 @@ resize(); addEventListener('resize', resize);
       cx.beginPath(); cx.moveTo(a.x,a.y); cx.lineTo(b.x,b.y); cx.stroke();
     }
   }
-  requestAnimationFrame(draw);
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(draw);   // שינוי: פריים בודד בהפחתת תנועה
 })();
 
 // ---------- price calculator ----------
 const TYPE_META = {
-  landing:  {label:'דף נחיתה',   base:2900,  freePages:1,  maxPages:3},
-  business: {label:'אתר תדמית',  base:6900,  freePages:6,  maxPages:20},
-  shop:     {label:'חנות אונליין', base:13900, freePages:8, maxPages:30}
+  landing:  {label:'דף נחיתה',   base:3422,  freePages:1,  maxPages:3},
+  business: {label:'אתר תדמית',  base:8142,  freePages:6,  maxPages:20},
+  shop:     {label:'חנות אונליין', base:16402, freePages:8, maxPages:30}
 };
-const PAGE_PRICE = 450;
+const PAGE_PRICE = 531;   // כולל מע״מ
 let curType = 'business';
 let quoteSummary = '';   // חדש: סיכום המחשבון, מצורף לפנייה מהטופס
 
@@ -982,8 +1021,9 @@ const nis = n => '₪' + n.toLocaleString('he-IL');
 
 seg.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
-  seg.querySelectorAll('button').forEach(x => x.classList.remove('on'));
+  seg.querySelectorAll('button').forEach(x => { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); });
   b.classList.add('on');
+  b.setAttribute('aria-pressed', 'true');   // חדש: מצב הבחירה לקורא מסך
   curType = b.dataset.type;
   const m = TYPE_META[curType];
   pages.max = m.maxPages;
@@ -1021,7 +1061,7 @@ function calc(){
   document.getElementById('monthly-line').style.display = maint.checked ? 'block' : 'none';
 
   const summary = lines.map(([n,v]) => `• ${n} — ${nis(v)}`).join('\n') +
-    `\nסה״כ: ${nis(total)}` + (maint.checked ? '\n+ ליווי חודשי ₪190' : '');
+    `\nסה״כ: ${nis(total)}` + (maint.checked ? '\n+ ליווי חודשי ₪224' : '');
   quoteSummary = summary;   // חדש: נשמר לשימוש בטופס הלידים
   document.getElementById('wa-btn').href =
     `https://wa.me/${CONTACT.phone}?text=${encodeURIComponent('היי! בניתי הצעה במחשבון באתר:\n' + summary + '\nאשמח שנדבר')}`;
@@ -1047,7 +1087,7 @@ leadForm.addEventListener('submit', async e => {
   const phone = (fd.get('phone') || '').trim();
 
   // ולידציה בסיסית: שם + טלפון עם לפחות 9 ספרות
-  if (!name) { setLeadStatus('נשמח לדעת איך קוראים לכם', 'err'); leadForm.elements.name.focus(); return; }
+  if (!name) { setLeadStatus('נא למלא שם', 'err'); leadForm.elements.name.focus(); return; }
   if (phone.replace(/\D/g, '').length < 9) { setLeadStatus('נא להזין מספר טלפון תקין', 'err'); leadForm.elements.phone.focus(); return; }
   if (fd.get('_honey')) return;   // מלכודת בוטים: שדה נסתר שרק בוט ימלא
 
@@ -1057,10 +1097,10 @@ leadForm.addEventListener('submit', async e => {
     _captcha: 'false',
     'שם': name,
     'טלפון / וואטסאפ': phone,
-    'שם העסק': (fd.get('business') || '').trim() || '—',
-    'סגנון': fd.get('style') || '—',
-    'מה מעניין': fd.getAll('interest').join(', ') || '—',
-    'אינסטגרם / אתר': (fd.get('link') || '').trim() || '—',
+    'העסק והתחום': (fd.get('business') || '').trim() || '—',
+    'במה לעזור': fd.getAll('interest').join(', ') || '—',
+    'לוח זמנים': fd.get('timeline') || '—',          // שינוי: שדה חדש במקום "סגנון"
+    'אתר קיים': (fd.get('link') || '').trim() || '—',
     'אישור דיוור': fd.get('consent') ? 'כן' : 'לא',
     'הערכה מהמחשבון': quoteSummary
   };
@@ -1091,26 +1131,26 @@ const KB = [
    a:'היי! אני קליקי, העוזר של הסטודיו. אני פה לענות על כל שאלה על בניית אתרים, מחירים וזמנים. מה מעניין אתכם?',
    chips:['כמה עולה אתר?','אילו מסלולים יש?','כמה זמן זה לוקח?']},
   {keys:['מחיר','עולה','עלות','כמה','תמחור','כסף','תקציב','שקל'],
-   a:'המחירים שלנו שקופים לגמרי (לפני מע״מ):\n• דף נחיתה — ₪2,900\n• אתר תדמית — ₪6,900\n• חנות אונליין — ₪13,900\n\nרוצים מחיר מדויק לצרכים שלכם? נסו את מחשבון המחיר באתר — בלי להשאיר פרטים.',
+   a:'המחירים שלנו שקופים לגמרי (כולל מע״מ):\n• דף נחיתה — ₪3,422\n• אתר תדמית — ₪8,142\n• חנות אונליין — ₪16,402\n\nרוצים מחיר מדויק לצרכים שלכם? נסו את מחשבון המחיר באתר — בלי להשאיר פרטים.',
    chips:['מה כלול באתר תדמית?','מה זה חבילת הליווי?','צ\'אט בוט לעסק שלי']},
   {keys:['מסלול','מסלולים','חבילות','אפשרויות','סוגי אתרים'],
-   a:'יש לנו שלושה מסלולים:\n• דף נחיתה (₪2,900) — עמוד אחד ממוקד לקמפיינים.\n• אתר תדמית (₪6,900) — עד 6 עמודים, תוכן ו־SEO. הכי פופולרי.\n• חנות אונליין (₪13,900) — מכירות עם סליקה ומשלוחים.\n\nולכל מסלול אפשר להוסיף תוספות כמו שפה נוספת, בלוג או צ\'אט בוט AI.',
+   a:'יש לנו שלושה מסלולים:\n• דף נחיתה (₪3,422) — עמוד אחד ממוקד לקמפיינים.\n• אתר תדמית (₪8,142) — עד 6 עמודים, תוכן ו־SEO. הכי פופולרי.\n• חנות אונליין (₪16,402) — מכירות עם סליקה ומשלוחים.\n\nולכל מסלול אפשר להוסיף תוספות כמו שפה נוספת, בלוג או צ\'אט בוט AI.',
    chips:['כמה זמן זה לוקח?','מה זה הצ\'אט בוט?']},
   {keys:['נחיתה','קמפיין','לנדינג','landing'],
-   a:'דף נחיתה — ₪2,900: עמוד אחד בעיצוב אישי, מותאם מובייל, עם טופס לידים, חיבור וואטסאפ ופיקסלים לפרסום ממומן. באוויר תוך 7 ימים. מושלם לקמפיינים והשקות.'},
+   a:'דף נחיתה — ₪3,422: עמוד אחד בעיצוב אישי, מותאם מובייל, עם טופס לידים, חיבור וואטסאפ ופיקסלים לפרסום ממומן. באוויר תוך 7 ימים. מושלם לקמפיינים והשקות.'},
   {keys:['תדמית','עסקי','אודות'],
-   a:'אתר תדמית — ₪6,900: עד 6 עמודים בעיצוב ייחודי, כתיבת תוכן בסיסית, SEO טכני מלא, גלריה והמלצות, חיבור לאנליטיקס — והדרכה כדי שתוכלו לנהל הכל לבד. באוויר תוך 14 ימים.'},
+   a:'אתר תדמית — ₪8,142: עד 6 עמודים בעיצוב ייחודי, כתיבת תוכן בסיסית, SEO טכני מלא, גלריה והמלצות, חיבור לאנליטיקס — והדרכה כדי שתוכלו לנהל הכל לבד. באוויר תוך 14 ימים.'},
   {keys:['חנות','מכירות','מוצרים','סליקה','איקומרס','ecommerce','קניות'],
-   a:'חנות אונליין — ₪13,900: חנות מלאה עם עגלה וסליקה, עד 30 מוצרים ראשונים, חיבור משלוחים וחשבוניות, קופונים ומועדון לקוחות. באוויר תוך 21 ימים.'},
+   a:'חנות אונליין — ₪16,402: חנות מלאה עם עגלה וסליקה, עד 30 מוצרים ראשונים, חיבור משלוחים וחשבוניות, קופונים ומועדון לקוחות. באוויר תוך 21 ימים.'},
   {keys:['בוט','צאט','צ\'אט','ai','בינה','רובוט','נציג'],
-   a:'צ\'אט בוט AI לעסק שלכם — בדיוק כמוני.\nנציג וירטואלי שעונה ללקוחות 24/7 על השירותים והמחירים שלכם.\n\n• מ־₪2,400 הקמה.\n• מאובטח: עונה רק מתוך בסיס ידע סגור שאתם מאשרים, בלי לשלוח מידע רגיש לגורמים חיצוניים.',
+   a:'צ\'אט בוט AI לעסק שלכם — בדיוק כמוני.\nנציג וירטואלי שעונה ללקוחות 24/7 על השירותים והמחירים שלכם.\n\n• מ־₪2,832 הקמה.\n• מאובטח: עונה רק מתוך בסיס ידע סגור שאתם מאשרים, בלי לשלוח מידע רגיש לגורמים חיצוניים.',
    chips:['כמה עולה אתר?','דברו איתי בוואטסאפ']},
   {keys:['זמן','לוקח','מתי','מהר','תוך כמה','deadline','דדליין'],
    a:'מהרגע שיש לנו את החומרים שלכם:\n• דף נחיתה — עד 7 ימים\n• אתר תדמית — עד 14 ימים\n• חנות אונליין — עד 21 ימים'},
   {keys:['תהליך','שלבים','איך זה עובד','עובדים'],
    a:'התהליך פשוט: שיחת אפיון (30 דק׳) ← הצעת מחיר וסגירה ← עיצוב עם סבבי תיקונים ← בנייה ובדיקות ← עלייה לאוויר והדרכה מלאה.'},
   {keys:['תחזוקה','ליווי','אחסון','חודשי','שוטף'],
-   a:'חבילת ליווי ותחזוקה — ₪190/חודש: אחסון מהיר, אבטחה וגיבויים, עדכוני תוכן קטנים ותמיכה שוטפת בוואטסאפ. בלי התחייבות — אפשר להפסיק מתי שרוצים.'},
+   a:'חבילת ליווי ותחזוקה — ₪224/חודש: אחסון מהיר, אבטחה וגיבויים, עדכוני תוכן קטנים ותמיכה שוטפת בוואטסאפ. בלי התחייבות — אפשר להפסיק מתי שרוצים.'},
   {keys:['דומיין','כתובת','domain'],
    a:'אנחנו מלווים אתכם ברכישת דומיין על שמכם (כ־80–100 ₪ לשנה לרשם) ומגדירים הכל. חשוב לנו: הדומיין תמיד בבעלותכם, לא שלנו.'},
   {keys:['גוגל','קידום','seo','חיפוש'],
@@ -1192,6 +1232,7 @@ let chatStarted = false;
 chatFab.addEventListener('click', () => {
   const open = chatPanel.classList.toggle('open');
   chatFab.classList.toggle('open', open);
+  chatFab.setAttribute('aria-expanded', open);   // חדש: מצב פתוח/סגור לקורא מסך
   if (open && !chatStarted) {
     chatStarted = true;
     setTimeout(() => {
