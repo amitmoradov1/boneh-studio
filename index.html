@@ -414,6 +414,8 @@
   }
   .lead-form input[type=text]:focus,.lead-form input[type=tel]:focus{border-color:var(--accent2)}
   .lead-form input::placeholder{color:#94a3b8}
+  /* חדש: שדה שהדפדפן מילא אוטומטית נשאר בצבעי האתר במקום רקע לבן */
+  .lead-form input:-webkit-autofill{-webkit-text-fill-color:var(--text);box-shadow:0 0 0 1000px #243140 inset;caret-color:var(--text)}
   .pick{display:flex;flex-wrap:wrap;gap:8px}
   .pick label{cursor:pointer;position:relative}
   .pick input{position:absolute;opacity:0;pointer-events:none}
