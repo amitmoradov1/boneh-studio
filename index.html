@@ -856,7 +856,7 @@
       <label class="consent"><input type="checkbox" name="consent" value="כן"><span>אני מסכימ/ה לקבל מקליק סטודיו עדכונים והצעות שיווקיות בוואטסאפ, ב־SMS או בטלפון. ניתן לבטל את ההסכמה בכל עת.</span></label>
       <button class="btn" type="submit" id="lead-submit">שלחו לי הצעת מחיר</button>
       <div class="lead-status" id="lead-status" role="status" aria-live="polite"></div>
-      <div class="lead-note">מסירת הפרטים אינה חובה, אך בלעדיהם לא נוכל לחזור אליכם. הפרטים מועברים אלינו במייל דרך שירות FormSubmit ומשמשים רק לטיפול בפנייה. <a href="privacy.html" style="color:inherit">מדיניות פרטיות</a></div>
+      <div class="lead-note">מסירת הפרטים אינה חובה, אך בלעדיהם לא נוכל לחזור אליכם. הפרטים מועברים אלינו במייל דרך שירות Web3Forms ומשמשים רק לטיפול בפנייה. <a href="privacy.html" style="color:inherit">מדיניות פרטיות</a></div>
     </form>
 
     <div class="or-sep">או פנו אלינו ישירות:</div>
@@ -896,7 +896,8 @@
 /* ======== עדכנו כאן את פרטי הקשר שלכם ======== */
 const CONTACT = {
   phone: '972502126454',          // מספר וואטסאפ בפורמט בינלאומי, בלי +
-  email: 'moamit21221@gmail.com'  // כתובת המייל של העסק
+  email: 'moamit21221@gmail.com', // כתובת המייל של העסק
+  formKey: ''                     // חדש: מפתח הגישה של Web3Forms לטופס יצירת הקשר (מפתח ציבורי, מותר שיופיע בקוד)
 };
 /* ============================================= */
 
@@ -1073,7 +1074,7 @@ calc();
 
 // quote CTA scrolls to contact (whatsapp link already carries the quote)
 
-// ---------- lead form: נשלח למייל של העסק דרך FormSubmit (בלי שרת משלנו) ----------
+// ---------- lead form: נשלח למייל של העסק דרך Web3Forms (בלי שרת משלנו) ----------
 const leadForm = document.getElementById('lead-form');
 const leadStatus = document.getElementById('lead-status');
 const leadSubmit = document.getElementById('lead-submit');
@@ -1095,9 +1096,9 @@ leadForm.addEventListener('submit', async e => {
   if (fd.get('_honey')) return;   // מלכודת בוטים: שדה נסתר שרק בוט ימלא
 
   const payload = {
-    _subject: `פנייה חדשה מהאתר — ${name}`,
-    _template: 'table',
-    _captcha: 'false',
+    access_key: CONTACT.formKey,                 // שינוי: Web3Forms מזהה את הטופס לפי מפתח גישה
+    subject: `פנייה חדשה מהאתר — ${name}`,
+    from_name: 'אתר קליק סטודיו',
     'שם': name,
     'טלפון / וואטסאפ': phone,
     'העסק והתחום': (fd.get('business') || '').trim() || '—',
@@ -1111,13 +1112,14 @@ leadForm.addEventListener('submit', async e => {
   leadSubmit.disabled = true;
   setLeadStatus('שולחים…');
   try {
-    const res = await fetch('https://formsubmit.co/ajax/' + CONTACT.email, {
+    if (!CONTACT.formKey) throw new Error('missing form key');   // בלי מפתח אין לאן לשלוח — עוברים למסלול הוואטסאפ
+    const res = await fetch('https://api.web3forms.com/submit', {   // שינוי: Web3Forms במקום FormSubmit
       method: 'POST',
       headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
       body: JSON.stringify(payload)
     });
     const data = await res.json().catch(() => ({}));
-    if (!res.ok || String(data.success) !== 'true') throw new Error(data.message || 'send failed');
+    if (!res.ok || data.success === false) throw new Error(data.message || 'send failed');
     leadForm.reset();
     setLeadStatus('תודה! קיבלנו את הפרטים ונחזור אליכם תוך יום עבודה.', 'ok');
   } catch (err) {
