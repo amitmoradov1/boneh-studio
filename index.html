@@ -907,7 +907,8 @@ const CONTACT = {
 /* ============================================= */
 
 // contact buttons
-const waText = encodeURIComponent('היי! אשמח לקבל הצעת מחיר לאתר לעסק שלי');
+const WA_MSG = 'היי, אשמח לשמוע עוד פרטים לגבי השירותים שלך בבניית האתר לעסק';   // שינוי: נוסח הפתיחה הקבוע של הודעות הוואטסאפ מהאתר
+const waText = encodeURIComponent(WA_MSG);
 document.getElementById('wa-btn').href = `https://wa.me/${CONTACT.phone}?text=${waText}`;
 document.getElementById('mail-btn').href = `mailto:${CONTACT.email}?subject=${encodeURIComponent('הצעת מחיר לאתר')}`;
 
@@ -1072,12 +1073,11 @@ function calc(){
   const summary = lines.map(([n,v]) => `• ${n} — ${nis(v)}`).join('\n') +
     `\nסה״כ: ${nis(total)}` + (maint.checked ? '\n+ ליווי חודשי ₪99' : '');
   quoteSummary = summary;   // חדש: נשמר לשימוש בטופס הלידים
-  document.getElementById('wa-btn').href =
-    `https://wa.me/${CONTACT.phone}?text=${encodeURIComponent('היי! בניתי הצעה במחשבון באתר:\n' + summary + '\nאשמח שנדבר')}`;
+  // שינוי: כפתור הוואטסאפ שומר על הנוסח הקבוע; סיכום המחשבון מצורף רק לפנייה מהטופס
 }
 calc();
 
-// quote CTA scrolls to contact (whatsapp link already carries the quote)
+// quote CTA scrolls to contact (the lead form carries the quote)
 
 // ---------- lead form: נשלח למייל של העסק דרך Web3Forms (בלי שרת משלנו) ----------
 const leadForm = document.getElementById('lead-form');
@@ -1130,7 +1130,7 @@ leadForm.addEventListener('submit', async e => {
 
   // חדש: כל עוד לא הוגדר מפתח Web3Forms, הפנייה נשלחת בוואטסאפ כדי שלא תלך לאיבוד
   if (!CONTACT.formKey) {
-    const href = waLead('היי, אשמח להצעת מחיר לאתר. אלה הפרטים שלי:');
+    const href = waLead(WA_MSG + '. אלה הפרטים שלי:');   // שינוי: נפתח באותו נוסח קבוע
     window.open(href, '_blank', 'noopener');
     setLeadStatus('פתחנו לכם וואטסאפ עם הפרטים — נשאר רק ללחוץ "שלח". לא נפתח? ', 'ok');
     addWaLink(href, 'לחצו כאן');
