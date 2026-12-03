@@ -88,7 +88,7 @@
   .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line);box-shadow:none}
   .btn.ghost:hover{background:var(--card);border-color:rgba(148,180,255,.3)}
   .nav-toggle{display:none;background:none;border:1px solid var(--line);border-radius:10px;width:42px;height:42px;color:var(--text);cursor:pointer;place-items:center;font-size:1.3rem}
-  @media(max-width:900px){   /* שינוי: התפריט הנפתח מופעל מוקדם יותר, כי נוסף קישור "עבודות" */
+  @media(max-width:900px){   /* שינוי: התפריט הנפתח מופעל מ־900px, כדי שהקישורים לא יישברו לשתי שורות */
     .nav-toggle{display:grid}
     .nav-links{
       position:absolute;top:100%;right:0;left:0;display:none;flex-direction:column;align-items:stretch;gap:0;
@@ -211,21 +211,6 @@
   }
   .svc h3{font-size:1.15rem;font-weight:700;margin-bottom:8px}
   .svc p{color:var(--muted);font-size:.93rem}
-
-  /* ---------- work (חדש: אתרי הדגמה) ---------- */
-  .work-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
-  .work{
-    background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;
-    display:flex;flex-direction:column;text-decoration:none;color:var(--text);
-    transition:transform .25s,border-color .25s;
-  }
-  .work:hover{transform:translateY(-6px);border-color:rgba(74,222,128,.45)}
-  .work img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;display:block;border-bottom:1px solid var(--line);background:#fff}
-  .work-body{padding:22px 24px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
-  .work-tag{align-self:flex-start;font-size:.78rem;font-weight:700;color:var(--accent);background:rgba(74,222,128,.09);border:1px solid rgba(74,222,128,.28);padding:3px 12px;border-radius:999px}
-  .work h3{font-size:1.2rem;font-weight:800}
-  .work p{color:var(--muted);font-size:.93rem;flex:1}
-  .work-link{font-weight:700;color:var(--accent);font-size:.93rem;margin-top:6px}
 
   /* ---------- pricing ---------- */
   #pricing{background:var(--bg2)}
@@ -566,7 +551,6 @@
   <button class="nav-toggle" id="nav-toggle" type="button" aria-label="תפריט" aria-expanded="false" aria-controls="nav-links"><svg class="isv" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <div class="nav-links" id="nav-links">
     <a href="#services">שירותים</a>
-    <a href="#work">עבודות</a>
     <a href="#pricing">מסלולים</a>
     <a href="#calculator">מחשבון מחיר</a>
     <a href="#process">איך זה עובד</a>
@@ -623,30 +607,6 @@
       <div class="svc reveal"><span class="ic"><svg class="isv"><use href="#i-cart"/></svg></span><h3>חנויות אונליין</h3><p>מכירה ישירה ללקוחות עם סליקה, ניהול מלאי ומשלוחים — הכל מחובר ועובד.</p></div>
       <div class="svc reveal"><span class="ic"><svg class="isv"><use href="#i-bot"/></svg></span><h3>צ'אט בוט AI</h3><p>נציג וירטואלי שעונה ללקוחות 24/7 ישירות מהאתר — נסו בעצמכם את הבוט שבפינת המסך.</p></div>
       <div class="svc reveal"><span class="ic"><svg class="isv"><use href="#i-chart"/></svg></span><h3>קידום ותחזוקה</h3><p>SEO טכני, מהירות, אבטחה ועדכונים שוטפים — כדי שהאתר ימשיך לעבוד בשבילכם.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="work">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="sec-tag">עבודות לדוגמה</span>
-      <h2>ככה זה יכול להיראות אצלכם</h2>
-      <p>שלושה אתרי הדגמה שבנינו לעסקים בדויים, אחד לכל מסלול, כדי שתראו את הרמה לפני שמדברים. האתר שלכם יעוצב מאפס, סביב העסק שלכם.</p>
-    </div>
-    <div class="work-grid">
-      <a class="work reveal" href="demo/clinic/" target="_blank" rel="noopener">
-        <img src="demo/clinic/thumb.jpg" alt="צילום מסך של אתר ההדגמה קליניקת תנועה" width="1280" height="800" loading="lazy">
-        <div class="work-body"><span class="work-tag">דף נחיתה</span><h3>קליניקת תנועה</h3><p>דף נחיתה לקליניקת פיזיותרפיה: מסר אחד ברור, טיפולים, המלצות וטופס השארת פרטים.</p><span class="work-link">לאתר ההדגמה (נפתח בלשונית חדשה) ←</span></div>
-      </a>
-      <a class="work reveal" href="demo/cafe/" target="_blank" rel="noopener">
-        <img src="demo/cafe/thumb.jpg" alt="צילום מסך של אתר ההדגמה קפה שקד" width="1280" height="800" loading="lazy">
-        <div class="work-body"><span class="work-tag">אתר תדמית</span><h3>קפה שקד</h3><p>אתר תדמית למאפייה ובית קפה שכונתי: הסיפור, תפריט עם לשוניות, גלריה ושעות פתיחה.</p><span class="work-link">לאתר ההדגמה (נפתח בלשונית חדשה) ←</span></div>
-      </a>
-      <a class="work reveal" href="demo/shop/" target="_blank" rel="noopener">
-        <img src="demo/shop/thumb.jpg" alt="צילום מסך של אתר ההדגמה נוגה קרמיקה" width="1280" height="800" loading="lazy">
-        <div class="work-body"><span class="work-tag">חנות אונליין</span><h3>נוגה קרמיקה</h3><p>חנות לקרמיקה בעבודת יד: סינון לפי קטגוריות, כרטיסי מוצר וסל קניות שמתעדכן.</p><span class="work-link">לאתר ההדגמה (נפתח בלשונית חדשה) ←</span></div>
-      </a>
     </div>
   </div>
 </section>
