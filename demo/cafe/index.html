@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>קפה שקד · מאפייה וקפה שכונתי (אתר הדגמה)</title>
+<meta name="description" content="אתר הדגמה של סטודיו בקליק: אתר תדמית למאפייה־קפה שכונתית בדויה.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#fbf4e8;--paper:#fffaf1;--sand:#f1e2cb;--ink:#35211a;--muted:#6a4b3c;--terra:#a4472a;--terra-d:#843520;--olive:#5c6240;--line:#e2ceb1;
+  --serif:"Frank Ruhl Libre","David Libre",Georgia,serif;--sans:"Assistant","Heebo",Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:56px}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 1.0625rem/1.7 var(--sans);overflow-x:hidden}
+h1,h2,h3{font-family:var(--serif);line-height:1.15;margin:0 0 .5em;font-weight:700}
+h1{font-size:clamp(2.4rem,6vw,4.4rem);font-weight:900;letter-spacing:-.01em}
+h2{font-size:clamp(1.9rem,4vw,2.8rem)}
+h3{font-size:1.25rem}
+p{margin:0 0 1em}
+a{color:var(--terra-d)}
+svg{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
+.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+section{padding:clamp(3.5rem,8vw,6rem) 0}
+.eyebrow{font-weight:700;color:var(--terra-d);letter-spacing:.08em;font-size:.95rem;margin-bottom:.6rem;display:block}
+.btn{display:inline-block;background:var(--terra);color:#fff;font-weight:700;text-decoration:none;padding:.7rem 1.5rem;border-radius:999px;border:2px solid var(--terra);transition:background .2s,transform .2s}
+.btn:hover{background:var(--terra-d);border-color:var(--terra-d);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--terra-d)}
+.btn.ghost:hover{background:var(--sand)}
+
+.demo-strip{position:sticky;top:0;z-index:50;background:var(--ink);color:#fbf4e8;font-size:.85rem;line-height:1.4;padding:.45rem 1rem;display:flex;gap:.4rem 1rem;justify-content:center;align-items:center;flex-wrap:wrap;text-align:center}
+.demo-strip a{color:#ffd9a8;font-weight:700;white-space:nowrap}
+.demo-strip :focus-visible{outline-color:#fff}
+
+.site-head .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem 0}
+.logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--ink);font:900 1.6rem/1 var(--serif)}
+.logo svg{width:44px;height:44px}
+.site-head nav ul{display:flex;gap:1.8rem;list-style:none;margin:0;padding:0}
+.site-head nav a{color:var(--ink);text-decoration:none;font-weight:600;padding:.3rem 0;border-bottom:2px solid transparent}
+.site-head nav a:hover{border-color:var(--terra)}
+
+.hero{padding-top:clamp(1.5rem,4vw,3rem)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center}
+.hero p.lead{font-size:1.2rem;color:var(--muted);max-width:32rem}
+.hero .actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.6rem}
+.hero .badges{display:flex;gap:1.6rem;flex-wrap:wrap;margin:2.2rem 0 0;padding:1.2rem 0 0;border-top:1px solid var(--line);list-style:none;color:var(--muted);font-size:.98rem}
+.hero .badges strong{display:block;font:700 1.5rem/1.2 var(--serif);color:var(--ink)}
+.arch{background:linear-gradient(180deg,#eec9a0,#e3a678);border-radius:999px 999px 28px 28px;padding:2.5rem 1.5rem 1.5rem;position:relative;max-width:440px;margin-inline:auto;width:100%}
+.arch::before{content:"";position:absolute;inset:12px;border:1.5px dashed rgba(53,33,26,.35);border-radius:999px 999px 20px 20px;pointer-events:none}
+.steam path{animation:steam 3.5s ease-in-out infinite}
+.steam path:nth-child(2){animation-delay:.6s}.steam path:nth-child(3){animation-delay:1.2s}
+@keyframes steam{0%,100%{opacity:.25;transform:translateY(4px)}50%{opacity:.9;transform:translateY(-4px)}}
+
+.story{background:var(--paper);border-block:1px solid var(--line)}
+.story .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:3.5rem;align-items:center}
+.story-art{background:var(--sand);border-radius:24px;padding:2rem;transform:rotate(2deg)}
+.story-art svg{transform:rotate(-2deg)}
+.story blockquote{margin:1.5rem 0 0;padding-inline-start:1.2rem;border-inline-start:4px solid var(--terra);font:500 1.3rem/1.5 var(--serif)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:2rem 0 0;padding:0;list-style:none}
+.facts li{background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:1rem;font-size:.98rem;color:var(--muted)}
+.facts strong{display:block;color:var(--ink);font-family:var(--serif);font-size:1.1rem}
+
+.sec-head{text-align:center;max-width:38rem;margin:0 auto 2.5rem}
+.sec-head p{color:var(--muted)}
+.tabs{display:flex;justify-content:center;gap:.5rem;flex-wrap:wrap;margin-bottom:2rem}
+.tabs button{font:700 1.05rem var(--sans);color:var(--ink);background:transparent;border:2px solid var(--line);border-radius:999px;padding:.55rem 1.4rem;cursor:pointer}
+.tabs button:hover{border-color:var(--terra)}
+.tabs button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.panel{display:grid;grid-template-columns:1fr 1fr;gap:0 3.5rem;max-width:900px;margin-inline:auto}
+.panel[hidden]{display:none}
+.item{display:grid;grid-template-columns:1fr auto;gap:.1rem 1rem;padding:1.1rem 0;border-bottom:1px dashed var(--line)}
+.item h3{margin:0;font-size:1.2rem}
+.item p{margin:0;color:var(--muted);font-size:.98rem;grid-column:1}
+.price{font:700 1.2rem var(--serif);color:var(--terra-d);white-space:nowrap}
+.menu-note{text-align:center;color:var(--muted);font-size:.95rem;margin:2rem 0 0}
+
+.gallery{background:var(--paper);border-block:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;gap:1rem}
+.tile{border-radius:20px;position:relative;overflow:hidden;display:grid;place-items:center;margin:0}
+.tile svg{width:min(62%,170px);height:auto;transition:transform .4s}
+.tile:hover svg{transform:scale(1.07) rotate(-3deg)}
+.tile figcaption{position:absolute;inset-inline-start:.8rem;bottom:.8rem;background:var(--paper);color:var(--ink);font-weight:700;font-size:.9rem;padding:.2rem .8rem;border-radius:999px}
+.t1{grid-column:span 2;grid-row:span 2;background:radial-gradient(circle at 30% 25%,#f6dcb6,#e0a878)}
+.t2{background:#dfe3c8}.t3{background:#f3cfc0}.t4{background:#ecd9b4}.t5{background:#d9c1a6}
+.t6{grid-column:span 2;background:repeating-linear-gradient(135deg,#efd6b3 0 22px,#ead0aa 22px 44px)}
+.t6 svg{width:min(40%,170px)}
+
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.quote{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:1.8rem;margin:0;display:flex;flex-direction:column}
+.quote::before{content:"”";font:900 3.5rem/.6 var(--serif);color:var(--terra);display:block;margin-bottom:.6rem}
+.quote blockquote{margin:0 0 1.2rem;flex:1}
+.quote figcaption{font-weight:700;display:flex;align-items:center;gap:.7rem}
+.avatar{width:40px;height:40px;border-radius:50%;background:var(--sand);display:grid;place-items:center;font-family:var(--serif);color:var(--terra-d)}
+.quote small{display:block;font-weight:400;color:var(--muted);font-size:.9rem}
+
+.visit{background:var(--ink);color:#fbf4e8}
+.visit .eyebrow{color:#ffd9a8}
+.visit .wrap{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:center}
+.visit p{color:#ecdcc6}
+.visit :focus-visible{outline-color:#fff}
+table{width:100%;border-collapse:collapse;margin:1.2rem 0 1.6rem}
+caption{text-align:start;font:700 1.2rem var(--serif);padding-bottom:.4rem}
+th,td{padding:.6rem 0;border-bottom:1px solid rgba(251,244,232,.22);text-align:start;font-weight:400}
+td{text-align:left;font-weight:700;direction:ltr}
+.contact{list-style:none;padding:0;margin:0 0 1.6rem;display:grid;gap:.5rem}
+.contact li{display:flex;gap:.6rem;align-items:center}
+.contact svg{width:22px;height:22px;flex:none}
+.contact a{color:#ffd9a8;font-weight:700}
+.visit .btn{background:#ffd9a8;border-color:#ffd9a8;color:var(--ink)}
+.visit .btn:hover{background:#fff;border-color:#fff}
+.map{position:relative;aspect-ratio:4/3.4;border-radius:24px;overflow:hidden;background:#efe2c9}
+.map svg{width:100%;height:100%}
+.map .tag{position:absolute;top:1rem;inset-inline-start:1rem;background:var(--paper);color:var(--ink);font-size:.85rem;font-weight:700;padding:.25rem .8rem;border-radius:999px}
+
+footer{padding:2.2rem 0;font-size:.95rem;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:center}
+footer .logo{font-size:1.25rem}footer .logo svg{width:32px;height:32px}
+footer p{margin:0}
+
+@media (max-width:860px){
+  .site-head nav{display:none}
+  .hero .wrap,.story .wrap,.visit .wrap{grid-template-columns:1fr;gap:2.2rem}
+  .arch{max-width:320px}
+  .story-art{max-width:300px;width:100%;margin-inline:auto}
+  .panel{grid-template-columns:1fr}
+  .grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:160px}
+  .quotes{grid-template-columns:1fr}
+}
+@media (max-width:480px){
+  .facts{grid-template-columns:1fr}
+  .logo{font-size:1.35rem}.logo svg{width:38px;height:38px}
+  .site-head .btn{padding:.5rem 1rem;font-size:.95rem}
+  .tabs button{padding:.5rem 1rem;font-size:1rem}
+  .hero .badges{gap:1.1rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="demo-strip" role="note">
+  <span>אתר הדגמה של סטודיו בקליק · העסק והפרטים בדויים</span>
+  <a href="https://click-studio-il.com/#work">חזרה לסטודיו</a>
+</div>
+
+<!-- Shared illustrations -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-croissant" viewBox="0 0 120 90">
+    <path d="M12 62c-6-22 10-46 48-46s54 24 48 46c-8-10-20-16-48-16S20 52 12 62z" fill="#d98f4e"/>
+    <path d="M38 20c-6 8-8 18-6 28M60 16c-3 9-3 20 0 30M82 20c6 8 8 18 6 28" stroke="#9a5424" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M12 62c2-9 8-14 14-17M108 62c-2-9-8-14-14-17" stroke="#9a5424" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <ellipse cx="60" cy="78" rx="44" ry="5" fill="#35211a" opacity=".12"/>
+  </symbol>
+  <symbol id="i-cup" viewBox="0 0 120 100">
+    <ellipse cx="56" cy="88" rx="46" ry="7" fill="#fffaf1" stroke="#35211a" stroke-width="3"/>
+    <path d="M20 36h72v18c0 18-14 30-36 30S20 72 20 54z" fill="#fffaf1" stroke="#35211a" stroke-width="3"/>
+    <path d="M92 42c16-2 18 20-2 22" fill="none" stroke="#35211a" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="56" cy="37" rx="36" ry="7" fill="#7a4a2c" stroke="#35211a" stroke-width="3"/>
+    <path d="M46 37c4-5 10-2 10 1 0-3 6-6 10-1-3 3-7 4-10 5-3-1-7-2-10-5z" fill="#f1e2cb"/>
+  </symbol>
+  <symbol id="i-loaf" viewBox="0 0 120 90">
+    <path d="M10 56c0-22 20-36 50-36s50 14 50 36c0 10-8 16-18 16H28c-10 0-18-6-18-16z" fill="#c98345"/>
+    <path d="M34 30l10 16M56 26l10 18M78 30l8 14" stroke="#fbe7c6" stroke-width="5" stroke-linecap="round"/>
+    <ellipse cx="60" cy="80" rx="44" ry="5" fill="#35211a" opacity=".12"/>
+  </symbol>
+  <symbol id="i-cake" viewBox="0 0 120 100">
+    <path d="M18 78l84-14-70-40z" fill="#f6dfb9" stroke="#35211a" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M18 78l14-54 70 40" fill="#b9533a" stroke="#35211a" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M24 56l66 6" stroke="#fffaf1" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="40" cy="22" r="8" fill="#843520" stroke="#35211a" stroke-width="3"/>
+    <ellipse cx="60" cy="90" rx="44" ry="5" fill="#35211a" opacity=".12"/>
+  </symbol>
+  <symbol id="i-cookie" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="38" fill="#d9a05f" stroke="#35211a" stroke-width="3"/>
+    <g fill="#5a2f1b"><circle cx="36" cy="38" r="6"/><circle cx="62" cy="34" r="5"/><circle cx="66" cy="60" r="6"/><circle cx="42" cy="66" r="5"/><circle cx="50" cy="50" r="4"/></g>
+  </symbol>
+  <symbol id="i-roll" viewBox="0 0 100 100">
+    <circle cx="50" cy="52" r="38" fill="#e2a968" stroke="#35211a" stroke-width="3"/>
+    <path d="M50 52c0-6 9-6 9 1s-12 12-19 3 1-24 14-23 22 14 16 28-22 20-36 12" fill="none" stroke="#843520" stroke-width="5" stroke-linecap="round"/>
+    <path d="M22 34c8-10 20-16 32-14" stroke="#fffaf1" stroke-width="5" stroke-linecap="round" fill="none"/>
+  </symbol>
+  <symbol id="i-logo" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="23" fill="#a4472a"/>
+    <path d="M24 9c8 5 11 13 0 30C13 22 16 14 24 9z" fill="#fbf4e8"/>
+    <path d="M24 13v22" stroke="#a4472a" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="קפה שקד – לראש העמוד">
+      <svg aria-hidden="true" focusable="false"><use href="#i-logo"/></svg><span>קפה שקד</span>
+    </a>
+    <nav aria-label="ניווט ראשי">
+      <ul>
+        <li><a href="#menu">תפריט</a></li>
+        <li><a href="#story">הסיפור שלנו</a></li>
+        <li><a href="#gallery">גלריה</a></li>
+        <li><a href="#visit">בואו לבקר</a></li>
+      </ul>
+    </nav>
+    <a class="btn" href="#visit">שריינו שולחן</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">מאפייה וקפה שכונתי · תל אביב</span>
+      <h1>בוקר טוב מתחיל בריח של מאפה חם</h1>
+      <p class="lead">בקפה שקד אופים כל בוקר מחדש: קרואסון חמאה, לחם מחמצת וקפה שנקלה במיוחד בשבילנו. בואו לשבת, לנשום ולהתחיל את היום לאט.</p>
+      <div class="actions">
+        <a class="btn" href="#menu">לתפריט שלנו</a>
+        <a class="btn ghost" href="#visit">איך מגיעים?</a>
+      </div>
+      <ul class="badges">
+        <li><strong>06:30</strong>התנור כבר דולק</li>
+        <li><strong>100%</strong>חמאה אמיתית</li>
+        <li><strong>48 שעות</strong>התפחת מחמצת</li>
+      </ul>
+    </div>
+    <div class="arch">
+      <svg viewBox="0 0 360 400" aria-hidden="true" focusable="false">
+        <circle cx="275" cy="80" r="34" fill="#fbf4e8" opacity=".7"/>
+        <g class="steam" fill="none" stroke="#fffaf1" stroke-width="6" stroke-linecap="round">
+          <path d="M150 150c-14-18 14-28 0-48"/><path d="M185 140c-14-18 14-28 0-48"/><path d="M220 150c-14-18 14-28 0-48"/>
+        </g>
+        <use href="#i-cup" x="55" y="140" width="260" height="217"/>
+        <use href="#i-croissant" x="10" y="290" width="150" height="112"/>
+        <use href="#i-cookie" x="262" y="318" width="70" height="70"/>
+        <path d="M300 250c14-22 34-22 40-6-18-2-28 4-40 6z" fill="#5c6240"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="story" id="story">
+  <div class="wrap">
+    <div class="story-art">
+      <svg viewBox="0 0 300 300" aria-hidden="true" focusable="false">
+        <rect x="30" y="120" width="240" height="150" rx="10" fill="#fffaf1" stroke="#35211a" stroke-width="3"/>
+        <path d="M18 122l22-62h220l22 62z" fill="#a4472a" stroke="#35211a" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M84 60l-12 62M128 60l-6 62M172 60l6 62M216 60l12 62" stroke="#fbf4e8" stroke-width="6"/>
+        <rect x="56" y="150" width="96" height="70" rx="6" fill="#f1e2cb" stroke="#35211a" stroke-width="3"/>
+        <use href="#i-loaf" x="62" y="168" width="52" height="40"/><use href="#i-croissant" x="100" y="172" width="48" height="36"/>
+        <rect x="182" y="150" width="62" height="120" rx="6" fill="#5c6240" stroke="#35211a" stroke-width="3"/>
+        <circle cx="194" cy="212" r="4" fill="#fbf4e8"/>
+        <path d="M10 272h280" stroke="#35211a" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div>
+      <span class="eyebrow">הסיפור שלנו</span>
+      <h2>מאפייה קטנה, שכונה גדולה</h2>
+      <p>קפה שקד נולד מתוך אהבה פשוטה: בצק טוב, קפה טוב ואנשים טובים. התחלנו עם תנור אחד ושישה כיסאות, והיום כל השכונה עוברת אצלנו בדרך לעבודה, לגן או סתם לעצירה קטנה באמצע היום.</p>
+      <p>אנחנו עובדים עם קמח מטחנה מקומית, ביצי חופש וחמאה בלי קיצורי דרך. מה שלא נאפה הבוקר – לא עולה לוויטרינה.</p>
+      <blockquote>״אנחנו לא ממהרים. גם הבצק לא.״</blockquote>
+      <ul class="facts">
+        <li><strong>אפייה יומית</strong>הכול נאפה במקום, כל בוקר</li>
+        <li><strong>חומרי גלם מקומיים</strong>קמח, חלב וירקות מהסביבה</li>
+        <li><strong>מקום לכולם</strong>נגיש, ידידותי לילדים ולכלבים</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">התפריט</span>
+      <h2>מה אוכלים היום?</h2>
+      <p>תפריט קצר ומדויק שמתחלף עם העונות. הנה מה שמחכה לכם השבוע.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="קטגוריות בתפריט">
+      <button role="tab" id="tab-bake" aria-controls="panel-bake" aria-selected="true">מאפים</button>
+      <button role="tab" id="tab-coffee" aria-controls="panel-coffee" aria-selected="false" tabindex="-1">קפה ושתייה</button>
+      <button role="tab" id="tab-brunch" aria-controls="panel-brunch" aria-selected="false" tabindex="-1">ארוחות בוקר</button>
+    </div>
+    <div class="panel" role="tabpanel" id="panel-bake" aria-labelledby="tab-bake" tabindex="0">
+      <div class="item"><h3>קרואסון חמאה</h3><span class="price">₪16</span><p>שכבות פריכות, 100% חמאה, נאפה כל שעה</p></div>
+      <div class="item"><h3>שושנת קינמון</h3><span class="price">₪19</span><p>בצק שמרים רך עם קינמון וזיגוג וניל</p></div>
+      <div class="item"><h3>מאפה שקדים</h3><span class="price">₪21</span><p>קרם שקדים, שקדים פרוסים ואבקת סוכר</p></div>
+      <div class="item"><h3>בורקס גבינות</h3><span class="price">₪18</span><p>בצק עלים ביתי, גבינה בולגרית וזעתר</p></div>
+      <div class="item"><h3>לחם מחמצת</h3><span class="price">₪28</span><p>כיכר כפרית בהתפחה איטית של 48 שעות</p></div>
+      <div class="item"><h3>עוגיית שוקולד צ'אנק</h3><span class="price">₪12</span><p>שוקולד מריר, מלח ים וחמאה חומה</p></div>
+    </div>
+    <div class="panel" role="tabpanel" id="panel-coffee" aria-labelledby="tab-coffee" tabindex="0" hidden>
+      <div class="item"><h3>אספרסו</h3><span class="price">₪9</span><p>תערובת הבית, קלייה בינונית</p></div>
+      <div class="item"><h3>קפה הפוך</h3><span class="price">₪14</span><p>חלב מוקצף, אפשר גם שיבולת שועל או סויה</p></div>
+      <div class="item"><h3>קולד ברו</h3><span class="price">₪16</span><p>חליטה קרה של 18 שעות, מוגש על קרח</p></div>
+      <div class="item"><h3>שוקו חם אמיתי</h3><span class="price">₪17</span><p>שוקולד מריר מומס בחלב חם</p></div>
+      <div class="item"><h3>תה נענע ולואיזה</h3><span class="price">₪12</span><p>עלים טריים מהעציצים שבחצר</p></div>
+      <div class="item"><h3>לימונדה ביתית</h3><span class="price">₪15</span><p>לימון סחוט, נענע ומעט סוכר קנים</p></div>
+    </div>
+    <div class="panel" role="tabpanel" id="panel-brunch" aria-labelledby="tab-brunch" tabindex="0" hidden>
+      <div class="item"><h3>בוקר שקד</h3><span class="price">₪62</span><p>ביצים לבחירה, סלט, גבינות, לחם מחמצת וקפה</p></div>
+      <div class="item"><h3>טוסט מחמצת ואבוקדו</h3><span class="price">₪44</span><p>אבוקדו, ביצה עלומה, צ'ילי ושמן זית</p></div>
+      <div class="item"><h3>כריך קרואסון</h3><span class="price">₪38</span><p>חביתת עשבים, גבינת עמק ועגבנייה</p></div>
+      <div class="item"><h3>שקשוקה ירוקה</h3><span class="price">₪52</span><p>תרד, כרישה ופטה, מוגש עם חלה קלויה</p></div>
+      <div class="item"><h3>גרנולה ויוגורט</h3><span class="price">₪34</span><p>גרנולה ביתית, פירות העונה ודבש</p></div>
+      <div class="item"><h3>סלט שוק</h3><span class="price">₪42</span><p>ירקות קצוצים, עדשים שחורות וטחינה</p></div>
+    </div>
+    <p class="menu-note">התפריט והמחירים להמחשה בלבד · יש אפשרויות טבעוניות וללא גלוטן</p>
+  </div>
+</section>
+
+<section class="gallery" id="gallery">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">גלריה</span>
+      <h2>הצצה לוויטרינה</h2>
+      <p>כמה מהדברים שיוצאים מהתנור שלנו כל בוקר.</p>
+    </div>
+    <div class="grid">
+      <figure class="tile t1"><svg viewBox="0 0 120 90" aria-hidden="true" focusable="false"><use href="#i-croissant"/></svg><figcaption>קרואסון חמאה</figcaption></figure>
+      <figure class="tile t2"><svg viewBox="0 0 120 100" aria-hidden="true" focusable="false"><use href="#i-cup"/></svg><figcaption>קפה הפוך</figcaption></figure>
+      <figure class="tile t3"><svg viewBox="0 0 120 100" aria-hidden="true" focusable="false"><use href="#i-cake"/></svg><figcaption>עוגת היום</figcaption></figure>
+      <figure class="tile t4"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#i-roll"/></svg><figcaption>שושנת קינמון</figcaption></figure>
+      <figure class="tile t5"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#i-cookie"/></svg><figcaption>עוגיות</figcaption></figure>
+      <figure class="tile t6"><svg viewBox="0 0 120 90" aria-hidden="true" focusable="false"><use href="#i-loaf"/></svg><figcaption>לחם מחמצת</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">מה אומרים עלינו</span>
+      <h2>המלצות לדוגמה</h2>
+      <p>כך ייראו המלצות הלקוחות באתר שלכם. הציטוטים כאן בדויים.</p>
+    </div>
+    <div class="quotes">
+      <figure class="quote"><blockquote>הקרואסון הכי טוב שאכלתי בעיר. מגיעים בשבע בבוקר והוא עוד חם מהתנור.</blockquote><figcaption><span class="avatar" aria-hidden="true">י</span><span>יואב מ.<small>לקוח קבוע</small></span></figcaption></figure>
+      <figure class="quote"><blockquote>מקום שמרגיש כמו בית. הצוות זוכר איך אני שותה את הקפה ותמיד יש חיוך.</blockquote><figcaption><span class="avatar" aria-hidden="true">נ</span><span>נועה ר.<small>שכנה מהרחוב</small></span></figcaption></figure>
+      <figure class="quote"><blockquote>הזמנו מגשי מאפים לאירוע משפחתי והכול נחטף תוך דקות. שירות אדיב ומדויק.</blockquote><figcaption><span class="avatar" aria-hidden="true">ד</span><span>דנה ש.<small>הזמנת אירוח</small></span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">בואו לבקר</span>
+      <h2>שומרים לכם מקום ליד החלון</h2>
+      <p>אפשר לקפוץ בלי להזמין, ואפשר להתקשר ולשריין שולחן או מגש מאפים לאירוח.</p>
+      <table>
+        <caption>שעות פתיחה</caption>
+        <tbody>
+          <tr><th scope="row">ראשון – חמישי</th><td>06:30 – 20:00</td></tr>
+          <tr><th scope="row">שישי וערבי חג</th><td>06:30 – 15:00</td></tr>
+          <tr><th scope="row">שבת</th><td>08:00 – 14:00</td></tr>
+        </tbody>
+      </table>
+      <ul class="contact">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#ffd9a8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>רחוב הדוגמה 1, תל אביב</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#ffd9a8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><a href="tel:030000000" dir="ltr">03-0000000</a></li>
+      </ul>
+      <a class="btn" href="tel:030000000">התקשרו לשריין שולחן</a>
+    </div>
+    <div class="map" role="img" aria-label="מפה מאוירת להמחשה: קפה שקד ברחוב הדוגמה 1">
+      <svg viewBox="0 0 400 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+        <rect width="400" height="340" fill="#efe2c9"/>
+        <rect x="24" y="24" width="120" height="96" rx="10" fill="#dfe3c8"/><circle cx="60" cy="62" r="14" fill="#5c6240" opacity=".55"/><circle cx="102" cy="84" r="18" fill="#5c6240" opacity=".55"/>
+        <g fill="#e3d0ae"><rect x="190" y="24" width="90" height="96" rx="8"/><rect x="320" y="24" width="60" height="96" rx="8"/><rect x="24" y="170" width="120" height="60" rx="8"/><rect x="24" y="270" width="120" height="50" rx="8"/><rect x="190" y="270" width="190" height="50" rx="8"/><rect x="320" y="170" width="60" height="60" rx="8"/></g>
+        <g stroke="#fffaf1" stroke-width="22" fill="none"><path d="M-10 145h420M167 -10v360M300 -10v155M-10 250h420"/></g>
+        <path d="M-10 300C120 200 260 240 410 60" stroke="#bcd3d6" stroke-width="14" fill="none" opacity=".8"/>
+        <g fill="#6a4b3c" font-family="Assistant,Arial,sans-serif" font-size="12" font-weight="700"><text x="300" y="149" text-anchor="middle">רחוב הדוגמה</text><text x="84" y="254" text-anchor="middle">שדרת ההמחשה</text></g>
+        <rect x="190" y="170" width="90" height="60" rx="8" fill="#f3cfc0" stroke="#a4472a" stroke-width="2"/>
+        <path d="M235 196c-16 0-28-12-28-28s12-30 28-30 28 14 28 30-12 28-28 28zm0 0l0 14" fill="#a4472a" stroke="#35211a" stroke-width="2.5" stroke-linejoin="round"/>
+        <circle cx="235" cy="167" r="10" fill="#fbf4e8"/>
+      </svg>
+      <span class="tag">מפה להמחשה</span>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top"><svg aria-hidden="true" focusable="false"><use href="#i-logo"/></svg><span>קפה שקד</span></a>
+    <p>רחוב הדוגמה 1, תל אביב · <span dir="ltr">03-0000000</span></p>
+    <p>אתר הדגמה · נבנה על ידי <a href="https://click-studio-il.com/#work">סטודיו בקליק</a></p>
+  </div>
+</footer>
+
+<script>
+// Menu tabs: click + arrow keys / Home / End (RTL aware: left arrow = next)
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  function select(tab, focus) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) tab.focus();
+  }
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener('click', function () { select(tab); });
+    tab.addEventListener('keydown', function (e) {
+      var n = tabs.length, j = { ArrowLeft: (i + 1) % n, ArrowRight: (i - 1 + n) % n, Home: 0, End: n - 1 }[e.key];
+      if (j === undefined) return;
+      e.preventDefault();
+      select(tabs[j], true);
+    });
+  });
+})();
+</script>
+</body>
+</html>

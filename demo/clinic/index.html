@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>קליניקת תנועה · פיזיותרפיה בגישה אישית (אתר הדגמה)</title>
+<meta name="description" content="אתר הדגמה של סטודיו בקליק: דף נחיתה לקליניקת פיזיותרפיה בדויה.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6faf7; --card: #ffffff; --ink: #14302c; --muted: #47605b;
+    --teal: #0f766e; --teal-dark: #0b5a54; --mint: #dff1ea; --mint-2: #c4e6da;
+    --sand: #fbefe1; --line: #d9e7e1; --radius: 20px;
+    --shadow: 0 10px 30px rgba(15, 80, 72, .08);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 120px; }
+  body { margin: 0; font-family: "Assistant", "Segoe UI", Arial, sans-serif; font-size: 18px; line-height: 1.65; color: var(--ink); background: var(--bg); }
+  h1, h2, h3 { line-height: 1.2; margin: 0 0 .5em; }
+  h1 { font-size: clamp(2.1rem, 5vw, 3.4rem); font-weight: 800; }
+  h2 { font-size: clamp(1.6rem, 3.4vw, 2.3rem); font-weight: 800; }
+  h3 { font-size: 1.25rem; font-weight: 700; }
+  p { margin: 0 0 1em; }
+  a { color: var(--teal-dark); }
+  svg { display: block; max-width: 100%; }
+  :focus-visible { outline: 3px solid #0b5a54; outline-offset: 3px; border-radius: 6px; }
+  .wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+  section { padding: 76px 0; }
+  .eyebrow { display: inline-block; background: var(--mint); color: var(--teal-dark); font-weight: 700; font-size: .95rem; padding: 4px 14px; border-radius: 999px; margin-bottom: 14px; }
+  .lead { color: var(--muted); font-size: 1.15rem; max-width: 34em; }
+  .center { text-align: center; }
+  .center .lead { margin-inline: auto; }
+  .btn { display: inline-block; background: var(--teal); color: #fff; font: inherit; font-weight: 700; text-decoration: none; padding: 12px 26px; border: 0; border-radius: 999px; cursor: pointer; transition: background .2s, transform .2s; }
+  .btn:hover { background: var(--teal-dark); transform: translateY(-1px); }
+  .btn.ghost { background: transparent; color: var(--teal-dark); box-shadow: inset 0 0 0 2px var(--teal); }
+  .btn.ghost:hover { background: var(--mint); }
+
+  /* פס הדגמה + כותרת עליונה */
+  .top { position: sticky; top: 0; z-index: 10; }
+  .demo-strip { background: var(--ink); color: #fff; font-size: .85rem; text-align: center; padding: 6px 12px; line-height: 1.4; }
+  .demo-strip a { color: #bff0e2; font-weight: 700; margin-inline-start: 10px; white-space: nowrap; }
+  header.site { background: rgba(246, 250, 247, .94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 12px 0; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.3rem; color: var(--ink); text-decoration: none; }
+  nav ul { display: flex; gap: 26px; list-style: none; margin: 0; padding: 0; }
+  nav a { color: var(--ink); text-decoration: none; font-weight: 600; }
+  nav a:hover { color: var(--teal-dark); text-decoration: underline; text-underline-offset: 6px; }
+  .bar .btn { padding: 9px 22px; }
+
+  /* פתיח */
+  .hero { padding: 64px 0 76px; background: radial-gradient(900px 420px at 15% 0%, var(--mint) 0%, transparent 70%); }
+  .hero .wrap { display: grid; grid-template-columns: 1.05fr .95fr; gap: 48px; align-items: center; }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 14px; margin: 26px 0 22px; }
+  .ticks { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px 22px; color: var(--muted); font-weight: 600; font-size: 1rem; }
+  .ticks li::before { content: "✓"; color: var(--teal); font-weight: 800; margin-inline-end: 6px; }
+  .hero-art { background: linear-gradient(160deg, #fff 0%, var(--mint) 100%); border-radius: 32px; padding: 18px; box-shadow: var(--shadow); }
+
+  /* כרטיסים */
+  .grid { display: grid; gap: 22px; margin-top: 36px; }
+  .g4 { grid-template-columns: repeat(4, 1fr); }
+  .g3 { grid-template-columns: repeat(3, 1fr); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 24px; box-shadow: var(--shadow); text-align: start; }
+  .card p { color: var(--muted); margin: 0; font-size: 1.02rem; }
+  .icon { width: 56px; height: 56px; border-radius: 16px; background: var(--mint); display: grid; place-items: center; margin-bottom: 16px; }
+  .icon svg { width: 30px; height: 30px; fill: none; stroke: var(--teal-dark); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* איך זה עובד */
+  .steps { background: #fff; border-block: 1px solid var(--line); }
+  .step { position: relative; padding: 8px 6px; }
+  .num { width: 52px; height: 52px; border-radius: 50%; background: var(--teal); color: #fff; font-weight: 800; font-size: 1.4rem; display: grid; place-items: center; margin: 0 auto 16px; }
+  .step p { color: var(--muted); margin: 0 auto; max-width: 20em; }
+
+  /* אודות */
+  .about .wrap { display: grid; grid-template-columns: 300px 1fr; gap: 52px; align-items: center; }
+  .avatar { background: var(--sand); border-radius: 50%; aspect-ratio: 1; overflow: hidden; box-shadow: var(--shadow); border: 6px solid #fff; }
+  .tags { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; margin: 18px 0 0; }
+  .tags li { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 4px 14px; font-size: .95rem; font-weight: 600; color: var(--muted); }
+
+  /* המלצות */
+  .quotes { background: linear-gradient(180deg, var(--mint) 0%, var(--bg) 100%); }
+  blockquote { margin: 0; }
+  blockquote p { color: var(--ink) !important; margin-bottom: 14px !important; }
+  .who { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+  .dot { width: 38px; height: 38px; border-radius: 50%; background: var(--mint-2); color: var(--teal-dark); display: grid; place-items: center; font-weight: 800; }
+  .note { font-size: .92rem; color: var(--muted); margin-top: 22px; }
+
+  /* טופס */
+  .contact .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+  .info { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 10px; color: var(--muted); }
+  .info strong { color: var(--ink); }
+  form { background: #fff; border: 1px solid var(--line); border-radius: 26px; padding: 30px; box-shadow: var(--shadow); display: grid; gap: 16px; }
+  label { font-weight: 700; display: block; margin-bottom: 6px; }
+  input, select { width: 100%; font: inherit; color: var(--ink); background: var(--bg); border: 1.5px solid #7d9a93; border-radius: 12px; padding: 11px 14px; }
+  input:focus-visible, select:focus-visible { outline-offset: 1px; border-radius: 12px; }
+  form .btn { width: 100%; padding: 14px; font-size: 1.1rem; }
+  .msg { margin: 0; padding: 12px 14px; border-radius: 12px; background: var(--sand); border: 1px solid #e6c9a3; color: #5a3a10; font-weight: 700; }
+  .msg[hidden] { display: none; }
+
+  body > footer { background: var(--ink); color: #d9ece6; padding: 34px 0; font-size: .98rem; }
+  body > footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 30px; justify-content: space-between; align-items: center; }
+  body > footer a { color: #bff0e2; }
+  body > footer p { margin: 0; }
+
+  @media (max-width: 960px) {
+    .g4 { grid-template-columns: repeat(2, 1fr); }
+    nav { display: none; }
+  }
+  @media (max-width: 760px) {
+    body { font-size: 17px; }
+    section { padding: 54px 0; }
+    .hero { padding: 40px 0 54px; }
+    .hero .wrap, .about .wrap, .contact .wrap, .g3, .g4 { grid-template-columns: 1fr; }
+    .hero .wrap, .about .wrap, .contact .wrap { gap: 32px; }
+    .avatar { width: 200px; margin-inline: auto; }
+    .logo { font-size: 1.15rem; }
+    .bar .btn { padding: 8px 16px; white-space: nowrap; }
+    form { padding: 22px; }
+    .demo-strip { font-size: .78rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="demo-strip">אתר הדגמה של סטודיו בקליק · העסק והפרטים בדויים <a href="https://click-studio-il.com/#work">חזרה לסטודיו</a></div>
+  <header class="site">
+    <div class="wrap bar">
+      <a class="logo" href="#top" aria-label="קליניקת תנועה – לראש הדף">
+        <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#0f766e"/><circle cx="25" cy="10.5" r="3.5" fill="#fff"/><path d="M9 25c5-9 9-9 12-4s6 5 10-3" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/><path d="M11 32h18" stroke="#bff0e2" stroke-width="2.6" stroke-linecap="round"/></svg>
+        קליניקת תנועה
+      </a>
+      <nav aria-label="ניווט ראשי">
+        <ul>
+          <li><a href="#services">טיפולים</a></li>
+          <li><a href="#how">איך זה עובד</a></li>
+          <li><a href="#about">על המטפלת</a></li>
+          <li><a href="#reviews">המלצות</a></li>
+        </ul>
+      </nav>
+      <a class="btn" href="#contact">קביעת תור</a>
+    </div>
+  </header>
+</div>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">פיזיותרפיה · תל אביב</span>
+        <h1>לחזור לזוז בנוחות, בקצב שמתאים לכם</h1>
+        <p class="lead">קליניקה קטנה ושקטה לפיזיותרפיה בגישה אישית. מקשיבים, בודקים ובונים יחד תוכנית טיפול ותרגול שמשתלבת בשגרה שלכם.</p>
+        <div class="hero-cta">
+          <a class="btn" href="#contact">לקביעת פגישת היכרות</a>
+          <a class="btn ghost" href="#services">לסוגי הטיפולים</a>
+        </div>
+        <ul class="ticks">
+          <li>טיפול אחד על אחד</li>
+          <li>תוכנית תרגול לבית</li>
+          <li>שעות גמישות</li>
+        </ul>
+      </div>
+      <div class="hero-art">
+        <svg viewBox="0 0 440 360" aria-hidden="true">
+          <circle cx="330" cy="90" r="58" fill="#fbefe1"/>
+          <path d="M20 300c60-40 120-40 180-10s130 30 220-20v70H20z" fill="#c4e6da"/>
+          <rect x="60" y="292" width="320" height="16" rx="8" fill="#0f766e"/>
+          <path d="M48 250c-2-40 18-66 30-66s30 26 30 66z" fill="#8fcdb9"/><path d="M78 184v108" stroke="#0b5a54" stroke-width="3"/>
+          <circle cx="232" cy="92" r="24" fill="#f2c9a5"/>
+          <path d="M210 88c2-22 40-24 46-2-14 2-30-2-46 2z" fill="#14302c"/>
+          <path d="M232 120c-22 4-30 30-30 66h60c0-36-8-62-30-66z" fill="#0f766e"/>
+          <path d="M206 140c-30-14-52-34-66-62" fill="none" stroke="#f2c9a5" stroke-width="13" stroke-linecap="round"/>
+          <path d="M258 140c30-14 52-34 66-62" fill="none" stroke="#f2c9a5" stroke-width="13" stroke-linecap="round"/>
+          <path d="M212 186c-4 40-8 70-10 104" fill="none" stroke="#14302c" stroke-width="18" stroke-linecap="round"/>
+          <path d="M252 186c16 26 44 34 62 54s8 36 2 50" fill="none" stroke="#14302c" stroke-width="18" stroke-linecap="round"/>
+          <path d="M112 60c8-8 8-18 0-26M96 66c14-12 14-32 0-44M352 196c8 8 18 8 26 0" fill="none" stroke="#0f766e" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+          <circle cx="388" cy="246" r="20" fill="#f4b88a"/><circle cx="388" cy="246" r="20" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="6 10"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap center">
+      <span class="eyebrow">הטיפולים שלנו</span>
+      <h2>מענה מותאם לכל שלב</h2>
+      <p class="lead">כל טיפול מתחיל בשיחה ובבדיקה, ומותאם אישית למה שאתם מרגישים ולמה שחשוב לכם.</p>
+      <div class="grid g4">
+        <article class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M8 6h8M7 10h10M8 14h8M9 18h6"/></svg></div>
+          <h3>גב וצוואר</h3>
+          <p>טיפול ידני והדרכה ליציבה ולתנועה נוחה יותר בעבודה ובבית.</p>
+        </article>
+        <article class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="14" cy="5" r="2"/><path d="M6 21l4-7 3 2 1 5M10 14l1-5 4 1 3 3M11 9L7 11"/></svg></div>
+          <h3>פציעות ספורט</h3>
+          <p>ליווי הדרגתי בחזרה לפעילות, עם תרגול שמותאם לענף ולעומס.</p>
+        </article>
+        <article class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/><path d="M8 11h2l1.5-3 2 6 1.5-3h2"/></svg></div>
+          <h3>שיקום לאחר ניתוח</h3>
+          <p>תוכנית מסודרת בתיאום עם ההנחיות הרפואיות שקיבלתם.</p>
+        </article>
+        <article class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4M10 9l4 2-4 2z"/></svg></div>
+          <h3>תרגול מודרך</h3>
+          <p>תוכנית תרגילים אישית עם הסברים ברורים לתרגול עצמאי בבית.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="steps">
+    <div class="wrap center">
+      <span class="eyebrow">איך זה עובד</span>
+      <h2>שלושה צעדים פשוטים</h2>
+      <div class="grid g3">
+        <div class="step"><div class="num" aria-hidden="true">1</div><h3>משאירים פרטים</h3><p>ממלאים טופס קצר, ואנחנו חוזרים אליכם לתיאום מועד נוח.</p></div>
+        <div class="step"><div class="num" aria-hidden="true">2</div><h3>פגישת היכרות ובדיקה</h3><p>שיחה, בדיקת תנועה והבנה משותפת של המטרות שלכם.</p></div>
+        <div class="step"><div class="num" aria-hidden="true">3</div><h3>תוכנית אישית</h3><p>טיפולים בקליניקה ותרגול ביתי, עם מעקב והתאמות לאורך הדרך.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="about">
+    <div class="wrap">
+      <div class="avatar">
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <path d="M30 200c0-46 30-70 70-70s70 24 70 70z" fill="#0f766e"/>
+          <path d="M86 132l14 18 14-18z" fill="#fff"/>
+          <rect x="88" y="108" width="24" height="30" rx="10" fill="#f2c9a5"/>
+          <path d="M56 96c-6-44 14-66 44-66s50 22 44 66c-2 16-6 28-10 36H66c-4-8-8-20-10-36z" fill="#3b2a22"/>
+          <ellipse cx="100" cy="88" rx="32" ry="36" fill="#f2c9a5"/>
+          <path d="M68 80c4-22 20-30 34-30s28 8 32 30c-16-2-28-10-36-20-6 10-16 18-30 20z" fill="#3b2a22"/>
+          <circle cx="88" cy="90" r="3" fill="#14302c"/><circle cx="112" cy="90" r="3" fill="#14302c"/>
+          <path d="M90 105c6 6 14 6 20 0" fill="none" stroke="#a9573f" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <span class="eyebrow">על המטפלת</span>
+        <h2>נעים להכיר, מיכל ר.</h2>
+        <p class="lead">פיזיותרפיסטית (דמות לדוגמה) שמאמינה בטיפול סבלני, בהסבר ברור ובשיתוף מלא של המטופל בכל החלטה.</p>
+        <p>בקליניקה לא ממהרים: לכל פגישה מוקדש זמן מלא, בלי תור שמחכה מעבר לדלת. המטרה היא שתצאו עם הבנה טובה יותר של הגוף ועם כלים פשוטים להמשך.</p>
+        <ul class="tags">
+          <li>יחס אישי</li><li>הסבר בגובה העיניים</li><li>אווירה רגועה</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews" class="quotes">
+    <div class="wrap center">
+      <span class="eyebrow">מה מספרים עלינו</span>
+      <h2>המלצות לדוגמה</h2>
+      <div class="grid g3">
+        <blockquote class="card"><p>"הרגשתי שמקשיבים לי באמת. קיבלתי הסבר ברור ותרגילים שקל לשלב ביום־יום."</p><footer class="who"><span class="dot" aria-hidden="true">ד</span>דנה ל.</footer></blockquote>
+        <blockquote class="card"><p>"קליניקה נעימה ושקטה, יחס אישי וזמינות גבוהה לשאלות בין הפגישות."</p><footer class="who"><span class="dot" aria-hidden="true">י</span>יואב מ.</footer></blockquote>
+        <blockquote class="card"><p>"אהבתי שהתוכנית נבנתה סביב השגרה שלי ולא להפך. ליווי סבלני ומקצועי."</p><footer class="who"><span class="dot" aria-hidden="true">נ</span>נועה ש.</footer></blockquote>
+      </div>
+      <p class="note">ההמלצות בדויות ומוצגות להמחשת העיצוב בלבד.</p>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">קביעת תור</span>
+        <h2>נשמח לחזור אליכם</h2>
+        <p class="lead">השאירו פרטים ונתאם פגישת היכרות. המידע באתר כללי ואינו מהווה ייעוץ רפואי.</p>
+        <ul class="info">
+          <li><strong>טלפון:</strong> <span dir="ltr">03-0000000</span></li>
+          <li><strong>כתובת:</strong> רחוב הדוגמה 1, תל אביב</li>
+          <li><strong>שעות פעילות:</strong> א׳–ה׳ 8:00–19:00</li>
+        </ul>
+      </div>
+      <form id="lead-form" novalidate>
+        <div><label for="name">שם מלא</label><input id="name" name="name" type="text" autocomplete="name" placeholder="ישראל ישראלי"></div>
+        <div><label for="phone">טלפון</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="050-0000000" dir="rtl"></div>
+        <div>
+          <label for="area">מה מפריע לכם?</label>
+          <select id="area" name="area">
+            <option>גב תחתון</option><option>צוואר וכתפיים</option><option>ברך או קרסול</option><option>שיקום לאחר ניתוח</option><option>משהו אחר</option>
+          </select>
+        </div>
+        <button class="btn" type="submit">שלחו ונחזור אליכם</button>
+        <p class="msg" id="form-msg" role="status" hidden>זהו אתר הדגמה — הטופס אינו שולח פרטים.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>קליניקת תנועה · רחוב הדוגמה 1, תל אביב · <span dir="ltr">03-0000000</span></p>
+    <p>עסק בדוי לצורכי הדגמה · נבנה על ידי <a href="https://click-studio-il.com/#work">סטודיו בקליק</a></p>
+  </div>
+</footer>
+
+<script>
+  // אתר הדגמה: הטופס אינו שולח דבר, רק מציג הודעה
+  document.getElementById('lead-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    document.getElementById('form-msg').hidden = false;
+  });
+</script>
+</body>
+</html>
