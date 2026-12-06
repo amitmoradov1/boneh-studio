@@ -864,7 +864,7 @@
       <label class="consent"><input type="checkbox" name="consent" value="כן"><span>אני מסכימ/ה לקבל מסטודיו בקליק עדכונים והצעות שיווקיות בוואטסאפ, ב־SMS או בטלפון. ניתן לבטל את ההסכמה בכל עת.</span></label>
       <button class="btn" type="submit" id="lead-submit">שלחו לי הצעת מחיר</button>
       <div class="lead-status" id="lead-status" role="status" aria-live="polite"></div>
-      <div class="lead-note">מסירת הפרטים אינה חובה, אך בלעדיהם לא נוכל לחזור אליכם. הפרטים נשלחים אלינו בהודעת וואטסאפ שאתם מאשרים, או במייל דרך שירות Web3Forms, ומשמשים רק לטיפול בפנייה. <a href="privacy.html" style="color:inherit">מדיניות פרטיות</a></div>
+      <div class="lead-note">מסירת הפרטים אינה חובה, אך בלעדיהם לא נוכל לחזור אליכם. הפרטים מועברים אלינו במייל דרך שירות Web3Forms ומשמשים רק לטיפול בפנייה. <a href="privacy.html" style="color:inherit">מדיניות פרטיות</a></div>
     </form>
   </div>
 </section>
@@ -902,7 +902,7 @@
 const CONTACT = {
   phone: '972502126454',          // מספר וואטסאפ בפורמט בינלאומי, בלי +
   email: 'moamit21221@gmail.com', // כתובת המייל של העסק
-  formKey: ''                     // חדש: מפתח הגישה של Web3Forms לטופס יצירת הקשר (מפתח ציבורי, מותר שיופיע בקוד)
+  formKey: '14310df3-c30e-46bc-870c-9acf517d356c'   // מפתח הגישה של Web3Forms לטופס יצירת הקשר (מפתח ציבורי, מותר שיופיע בקוד)
 };
 /* ============================================= */
 
@@ -1127,15 +1127,6 @@ leadForm.addEventListener('submit', async e => {
     a.textContent = text; a.style.color = 'inherit';
     leadStatus.appendChild(a);
   };
-
-  // חדש: כל עוד לא הוגדר מפתח Web3Forms, הפנייה נשלחת בוואטסאפ כדי שלא תלך לאיבוד
-  if (!CONTACT.formKey) {
-    const href = waLead(WA_MSG + '. אלה הפרטים שלי:');   // שינוי: נפתח באותו נוסח קבוע
-    window.open(href, '_blank', 'noopener');
-    setLeadStatus('פתחנו לכם וואטסאפ עם הפרטים — נשאר רק ללחוץ "שלח". לא נפתח? ', 'ok');
-    addWaLink(href, 'לחצו כאן');
-    return;
-  }
 
   leadSubmit.disabled = true;
   setLeadStatus('שולחים…');
