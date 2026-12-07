@@ -37,7 +37,7 @@
   footer{border-top:1px solid var(--line);padding:26px clamp(16px,5vw,64px);color:var(--muted);font-size:.85rem;text-align:center}
 </style>
 <link rel="stylesheet" href="/theme.css">
-<script>try{if(localStorage.getItem("theme")==="light")document.documentElement.classList.add("light")}catch(e){}</script>
+<script>(function(){var d=false;try{d=localStorage.getItem("theme")==="dark"}catch(e){}if(!d)document.documentElement.classList.add("light")})()</script>
 </head>
 <body>
 

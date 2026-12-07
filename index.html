@@ -523,7 +523,7 @@
   .foot-links a:hover{color:var(--text)}
 </style>
 <link rel="stylesheet" href="/theme.css">
-<script>try{if(localStorage.getItem("theme")==="light")document.documentElement.classList.add("light")}catch(e){}</script>
+<script>(function(){var d=false;try{d=localStorage.getItem("theme")==="dark"}catch(e){}if(!d)document.documentElement.classList.add("light")})()</script>
 </head>
 <body>
 
