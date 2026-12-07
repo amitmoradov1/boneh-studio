@@ -23,36 +23,22 @@ html.light{
   --shadow:0 18px 50px rgba(15,35,70,.12);
   color-scheme:light;
 }
-/* עיצוב חדש: "רצועות" כהות בתוך האתר הבהיר (אזור הפתיחה ויצירת הקשר).
-   מחזירים בהן את משתני המצב הכהה, וכל מה שבתוכן מתעדכן לבד. */
-html.light .band-dark{
-  --bg:#090e1f;--bg2:#0d1429;--card:#131b36;--card-hover:#1a2446;
-  --line:rgba(148,180,255,.14);--text:#eef3fb;--muted:#9db0c9;
-  --accent:#4ade80;--accent-dark:#22c55e;--accent2:#60a5fa;--accent3:#c084fc;
-  --on-accent:#06240f;--body-text:#cfdbee;--dim:#94a3b8;--soft:rgba(255,255,255,.06);
-  --thumb-ring:#090e1f;--shadow:0 20px 60px rgba(0,0,0,.45);
-  color:var(--text);color-scheme:dark;
-}
-html.light #contact.band-dark{background:
-  radial-gradient(800px 480px at 90% 0,rgba(96,165,250,.20),transparent 60%),
-  radial-gradient(700px 480px at 5% 100%,rgba(74,222,128,.16),transparent 60%),#090e1f}
-/* הטופס נשאר כרטיס לבן על הרצועה הכהה */
-html.light #contact .lead-form{
-  --bg:#ffffff;--card:#ffffff;--line:rgba(15,35,70,.16);--text:#0c1730;--muted:#4d5f78;
-  --accent:#15803d;--accent2:#1d4ed8;--on-accent:#ffffff;--dim:#64748b;--soft:rgba(15,35,70,.07);
-  color:var(--text);color-scheme:light;box-shadow:0 24px 70px rgba(0,0,0,.35)}
+/* שינוי: במצב הבהיר כל האתר בהיר, כולל אזור הפתיחה ויצירת הקשר (בלי רצועות כהות). */
+html.light header.band-dark,html.light #contact.band-dark,html.light .page-hero{background:
+  radial-gradient(900px 520px at 88% -8%,rgba(37,99,235,.13),transparent 62%),
+  radial-gradient(760px 500px at 6% 108%,rgba(21,128,61,.12),transparent 62%),
+  var(--bg2)}
+html.light .chip{box-shadow:0 14px 36px rgba(15,35,70,.14)}
+html.light .lead-form,html.light .info-card{box-shadow:0 10px 34px rgba(15,35,70,.08)}
 html.light .lead-form input:-webkit-autofill{box-shadow:0 0 0 1000px #eef3fb inset}
 
 html.light .btn:hover{box-shadow:0 10px 28px rgba(21,128,61,.28)}
-html.light .band-dark .btn:hover{box-shadow:0 10px 32px rgba(74,222,128,.35)}
 html.light .btn.ghost{border-color:rgba(15,35,70,.22)}
-html.light .band-dark .btn.ghost{border-color:var(--line)}
 /* כרטיסים על רקע בהיר: צל עדין */
 html.light .svc,html.light .plan,html.light details,html.light .calc-panel,html.light .cta,html.light .cmp table{box-shadow:0 6px 24px rgba(15,35,70,.06)}
 html.light .hl{box-shadow:0 10px 26px rgba(21,128,61,.2)}
 html.light .lead-status.err{color:#b91c1c}
-html.light .band-dark .lead-status.err{color:#f87171}
-html.light .blk.hero-blk{background:linear-gradient(120deg,rgba(74,222,128,.28),rgba(96,165,250,.28))}
+html.light .blk.hero-blk{background:linear-gradient(120deg,rgba(21,128,61,.22),rgba(37,99,235,.22))}
 html.light #chat-panel{box-shadow:0 24px 70px rgba(15,35,70,.22)}
 html.light .chat-chips button{color:#1d4ed8;background:rgba(37,99,235,.07);border-color:rgba(37,99,235,.3)}
 /* עמודי המשנה (מדריכים, תקנון): טקסט שהוגדר בצבע קבוע */
@@ -77,3 +63,5 @@ html.light #theme-btn .moon{display:none}
 @keyframes pageIn{from{opacity:0;transform:translateY(16px)}}
 body:has(>nav .back)>main#main{animation:pageIn .6s ease both}
 @media(prefers-reduced-motion:reduce){body:has(>nav .back)>main#main{animation:none}}
+html.light .page-hero .updated,html.light .eyebrow{background:rgba(21,128,61,.07);border-color:rgba(21,128,61,.25)}
+html.light .page-hero p,html.light .page-hero .crumbs a{color:var(--muted)}
