@@ -58,7 +58,6 @@ html.light .chat-chips button{color:#1d4ed8;background:rgba(37,99,235,.07);borde
 /* עמודי המשנה (מדריכים, תקנון): טקסט שהוגדר בצבע קבוע */
 html.light body:has(>nav .back)>main p,html.light body:has(>nav .back)>main li,html.light body:has(>nav .back)>main td{color:#33445c}
 html.light body:has(>nav .back)>main b,html.light body:has(>nav .back)>main th{color:var(--text)}
-html.light .cta .btn,html.light body>nav .logo .brick{color:#fff}
 
 /* כפתור החלפת המצב (קיים בשני המצבים) */
 #theme-btn{
