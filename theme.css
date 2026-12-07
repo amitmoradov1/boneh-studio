@@ -62,3 +62,8 @@ html.light .chat-input input{background:#f3f6fb}
 #theme-btn .sun{display:none}
 html.light #theme-btn .sun{display:block}
 html.light #theme-btn .moon{display:none}
+
+/* חדש: כניסה רכה לתוכן בעמודי המשנה */
+@keyframes pageIn{from{opacity:0;transform:translateY(16px)}}
+main#main{animation:pageIn .6s ease both}
+@media(prefers-reduced-motion:reduce){main#main{animation:none}}
