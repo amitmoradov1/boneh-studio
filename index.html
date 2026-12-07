@@ -23,13 +23,20 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=Rubik:wght@700;800;900&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0b0f14;
-    --bg2:#101722;
-    --card:#141c29;
-    --card-hover:#182236;
+    --bg:#090e1f;            /* עיצוב חדש: נייבי עמוק במקום שחור־אפור */
+    --bg2:#0d1429;
+    --card:#131b36;
+    --card-hover:#1a2446;
+    --on-accent:#06240f;     /* חדש: צבע טקסט על רקע ירוק */
+    --body-text:#cfdbee;     /* חדש: טקסט רגיל בתוך כרטיסים */
+    --dim:#94a3b8;           /* חדש: טקסט משני חלש */
+    --soft:rgba(255,255,255,.06);   /* חדש: משטח עדין מעל כרטיס */
+    --nav-bg:rgba(9,14,31,.74);
+    --nav-solid:rgba(9,14,31,.97);
+    --thumb-ring:#090e1f;
     --line:rgba(148,180,255,.14);
     --text:#eef3fb;
     --muted:#9db0c9;
@@ -50,14 +57,14 @@
     line-height:1.7;
     overflow-x:hidden;
   }
-  ::selection{background:var(--accent);color:#06240f}
+  ::selection{background:var(--accent);color:var(--on-accent)}
 
   /* ---------- nav ---------- */
   nav{
     position:fixed;top:0;right:0;left:0;z-index:100;
     display:flex;align-items:center;justify-content:space-between;
     padding:14px clamp(16px,5vw,64px);
-    background:rgba(11,15,20,.72);
+    background:var(--nav-bg);
     backdrop-filter:blur(14px);
     border-bottom:1px solid transparent;
     transition:border-color .3s;
@@ -67,7 +74,7 @@
   .logo .brick{
     width:30px;height:30px;border-radius:9px;
     background:linear-gradient(135deg,var(--accent),var(--accent2));
-    display:grid;place-items:center;font-size:.9rem;color:#06240f;font-weight:900;
+    display:grid;place-items:center;font-size:.9rem;color:var(--on-accent);font-weight:900;
   }
   .logo .brick svg{width:100%;height:100%;display:block} /* חדש: אייקון הסמן בתוך הלוגו */
   .logo .wm{font-weight:500}
@@ -75,32 +82,32 @@
   .nav-links{display:flex;gap:28px;align-items:center}
   .nav-links a{color:var(--muted);text-decoration:none;font-size:.95rem;font-weight:500;transition:color .2s}
   .nav-links a:hover{color:var(--text)}
-  .nav-links a.btn{color:#06240f;font-weight:700;font-size:.95rem}
-  .nav-links a.btn:hover{color:#06240f}
+  .nav-links a.btn{color:var(--on-accent);font-weight:700;font-size:.95rem}
+  .nav-links a.btn:hover{color:var(--on-accent)}
   .btn{
     display:inline-flex;align-items:center;gap:8px;
-    background:var(--accent);color:#06240f;
-    padding:11px 24px;border-radius:999px;
+    background:linear-gradient(100deg,var(--accent),var(--accent2));color:var(--on-accent);   /* עיצוב חדש: מעבר צבע */
+    padding:12px 26px;border-radius:999px;
     font-weight:700;font-size:.95rem;text-decoration:none;border:none;cursor:pointer;
     transition:transform .15s,box-shadow .2s,background .2s;
     box-shadow:0 6px 24px rgba(74,222,128,.25);
     font-family:inherit;
   }
-  .btn:hover{transform:translateY(-2px);background:#5ef092;box-shadow:0 10px 32px rgba(74,222,128,.35)}
+  .btn:hover{transform:translateY(-2px);filter:brightness(1.08);box-shadow:0 10px 32px rgba(74,222,128,.35)}
   .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line);box-shadow:none}
-  .btn.ghost:hover{background:var(--card);border-color:rgba(148,180,255,.3)}
+  .btn.ghost:hover{background:var(--card);border-color:rgba(148,180,255,.3);filter:none}
   .nav-toggle{display:none;background:none;border:1px solid var(--line);border-radius:10px;width:42px;height:42px;color:var(--text);cursor:pointer;place-items:center;font-size:1.3rem}
   @media(max-width:900px){   /* שינוי: התפריט הנפתח מופעל מ־900px, כדי שהקישורים לא יישברו לשתי שורות */
     .nav-toggle{display:grid}
     .nav-links{
       position:absolute;top:100%;right:0;left:0;display:none;flex-direction:column;align-items:stretch;gap:0;
-      background:rgba(11,15,20,.97);border-bottom:1px solid var(--line);padding:6px clamp(16px,5vw,64px) 16px;
+      background:var(--nav-solid);border-bottom:1px solid var(--line);padding:6px clamp(16px,5vw,64px) 16px;
     }
     .nav-links.open{display:flex}
     .nav-links a{padding:12px 0;font-size:1rem}
     .nav-links a.btn{justify-content:center;margin-top:8px;padding:12px 24px}
   }
-  .skip{position:absolute;top:-60px;right:12px;z-index:300;background:var(--accent);color:#06240f;font-weight:700;padding:10px 18px;border-radius:10px;text-decoration:none}
+  .skip{position:absolute;top:-60px;right:12px;z-index:300;background:var(--accent);color:var(--on-accent);font-weight:700;padding:10px 18px;border-radius:10px;text-decoration:none}
   .skip:focus{top:12px}
   a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent2) !important;outline-offset:2px}
   .extra:has(input:focus-visible){outline:2px solid var(--accent2);outline-offset:2px}
@@ -116,8 +123,9 @@
     display:flex;align-items:center;
     padding:120px clamp(16px,5vw,64px) 60px;
     background:
-      radial-gradient(900px 500px at 85% -10%,rgba(96,165,250,.14),transparent 60%),
-      radial-gradient(700px 500px at 10% 110%,rgba(74,222,128,.10),transparent 60%),
+      radial-gradient(900px 560px at 88% -8%,rgba(96,165,250,.26),transparent 62%),   /* עיצוב חדש: הילות בולטות יותר */
+      radial-gradient(760px 520px at 6% 108%,rgba(74,222,128,.20),transparent 62%),
+      radial-gradient(520px 380px at 30% 38%,rgba(96,165,250,.10),transparent 70%),
       var(--bg);
   }
   #grid-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.5}
@@ -136,10 +144,12 @@
   .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite}
   @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(74,222,128,.5)}50%{box-shadow:0 0 0 6px rgba(74,222,128,0)}}
   h1{
-    font-size:clamp(2.1rem,5vw,3.6rem);   /* עיצוב חדש: הכותרת נכנסת בשתי שורות */
-    font-weight:900;line-height:1.15;letter-spacing:-1px;margin-bottom:20px;
+    font-family:'Rubik','Heebo',sans-serif;   /* עיצוב חדש: גופן כותרות כבד */
+    font-size:clamp(2.3rem,5.4vw,4rem);
+    font-weight:900;line-height:1.1;letter-spacing:-1.5px;margin-bottom:22px;
   }
   h1 .grad{color:var(--accent)}   /* עיצוב חדש: שורת ההדגשה בירוק המותג במקום גרדיאנט */
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .hero-sub{font-size:clamp(1rem,1.6vw,1.2rem);color:var(--muted);max-width:520px;margin-bottom:34px}
   .hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
   .trust{display:flex;gap:clamp(24px,4vw,48px);margin-top:36px;padding-top:26px;border-top:1px solid var(--line);flex-wrap:wrap}   /* עיצוב חדש: קו מפריד מעל הנתונים */
@@ -154,11 +164,11 @@
   }
   .browser-bar{
     display:flex;align-items:center;gap:8px;padding:11px 14px;
-    background:rgba(255,255,255,.03);border-bottom:1px solid var(--line);
+    background:var(--soft);border-bottom:1px solid var(--line);
   }
   .b-dot{width:11px;height:11px;border-radius:50%}
   .browser-url{
-    flex:1;margin-inline-start:8px;background:rgba(0,0,0,.3);
+    flex:1;margin-inline-start:8px;background:var(--soft);
     border-radius:7px;padding:4px 12px;font-size:.72rem;color:var(--muted);
     direction:ltr;text-align:left;overflow:hidden;white-space:nowrap;
   }
@@ -166,7 +176,7 @@
   @keyframes blink{50%{opacity:0}}
   .browser-body{padding:18px;display:flex;flex-direction:column;gap:12px;min-height:280px}
   .blk{
-    border-radius:10px;background:rgba(255,255,255,.06);
+    border-radius:10px;background:var(--soft);
     opacity:0;transform:translateY(14px) scale(.97);
     animation:blockIn .5s forwards;
   }
@@ -192,7 +202,38 @@
   .wrap{max-width:1200px;margin:0 auto}
   .sec-head{max-width:940px;margin-bottom:clamp(32px,5vw,56px)}   /* עיצוב חדש: כותרת רחבה יותר */
   .sec-tag{color:var(--accent);font-weight:700;font-size:.88rem;letter-spacing:.03em;margin-bottom:10px;display:block}
-  h2{font-size:clamp(1.7rem,3.6vw,2.6rem);font-weight:800;letter-spacing:-.5px;line-height:1.25;margin-bottom:14px}
+  h2{font-family:'Rubik','Heebo',sans-serif;font-size:clamp(1.8rem,3.9vw,2.9rem);font-weight:900;letter-spacing:-1px;line-height:1.2;margin-bottom:14px}   /* עיצוב חדש */
+  /* חדש: "מדבקת" הדגשה מוטה לביטוי המפתח בכותרת */
+  .hl{display:inline-block;background:linear-gradient(100deg,var(--accent),var(--accent2));color:var(--on-accent);
+    padding:.02em .38em .08em;border-radius:.32em;transform:rotate(-1.6deg);margin-inline:.08em;box-shadow:0 10px 30px rgba(74,222,128,.22)}
+  .price,.quote .total,.trust b{font-family:'Rubik','Heebo',sans-serif}
+
+  /* חדש: תגיות צפות סביב דמה הדפדפן */
+  .browser-wrap{position:relative}
+  .chip{position:absolute;z-index:3;display:flex;align-items:center;gap:10px;
+    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;
+    box-shadow:0 14px 40px rgba(0,0,0,.35);font-size:.82rem;font-weight:700;line-height:1.3;white-space:nowrap}
+  .chip small{display:block;font-weight:500;color:var(--muted);font-size:.72rem}
+  .chip .cic{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;flex:none;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--on-accent);font-weight:900;font-size:1rem}
+  .chip.c1{top:-22px;left:-18px;animation:riseIn .7s 1s both,floatY 6s 1.8s ease-in-out infinite}
+  .chip.c2{bottom:38px;right:-26px;animation:riseIn .7s 1.3s both,floatY 7s 2.4s ease-in-out infinite reverse}
+  @media(max-width:920px){.chip.c1{left:-6px;top:-18px}.chip.c2{right:-6px;bottom:44px}}
+  @media(max-width:420px){.chip{font-size:.74rem;padding:8px 11px}.chip .cic{width:26px;height:26px}}
+
+  /* חדש: טבלת השוואה "בלי אתר / עם אתר" */
+  .cmp{margin-top:clamp(40px,6vw,72px)}
+  .cmp h3{font-family:'Rubik','Heebo',sans-serif;font-size:clamp(1.3rem,2.6vw,1.8rem);font-weight:900;margin-bottom:20px;letter-spacing:-.5px}
+  .cmp table{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+  .cmp th,.cmp td{padding:16px 20px;text-align:start;border-bottom:1px solid var(--line);font-size:.95rem;vertical-align:top}
+  .cmp tr:last-child th,.cmp tr:last-child td{border-bottom:none}
+  .cmp thead th{font-size:.85rem;color:var(--muted);font-weight:700}
+  .cmp tbody th{font-weight:700;width:26%}
+  .cmp td{color:var(--muted)}
+  .cmp .yes{background:rgba(74,222,128,.09);color:var(--text);font-weight:600}
+  .cmp thead .yes{color:var(--accent)}
+  .cmp .yes .isv{color:var(--accent);margin-inline-end:6px}
+  @media(max-width:640px){.cmp th,.cmp td{padding:12px 10px;font-size:.84rem}.cmp tbody th{width:28%}}
   .sec-head p{color:var(--muted);font-size:1.1rem;max-width:720px}
 
   .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
@@ -282,10 +323,11 @@
     transition:transform .25s,border-color .25s;
   }
   .plan:hover{transform:translateY(-6px)}
-  .plan.popular{border-color:rgba(74,222,128,.6);border-width:1.5px}   /* עיצוב חדש: מסגרת ירוקה בלי גרדיאנט */
+  .plan.popular{border-color:rgba(74,222,128,.6);border-width:1.5px;background:linear-gradient(180deg,rgba(74,222,128,.13),var(--card) 46%)}   /* עיצוב חדש: ראש כרטיס בגוון ירוק */
+  .plan h3,.svc h3,.step h3{font-family:'Rubik','Heebo',sans-serif}
   .plan .flag{   /* עיצוב חדש: התג בתוך שורת הכותרת */
     margin-inline-start:auto;
-    background:var(--accent);color:#06240f;font-weight:800;font-size:.78rem;
+    background:var(--accent);color:var(--on-accent);font-weight:800;font-size:.78rem;
     padding:4px 14px;border-radius:999px;white-space:nowrap;
   }
   .plan h3{font-size:1.25rem;font-weight:800;display:flex;align-items:center;gap:10px;color:var(--text)}
@@ -295,9 +337,9 @@
   .price small{font-size:.95rem;color:var(--muted);font-weight:500}
   .price-note{color:var(--muted);font-size:.8rem;margin-bottom:16px;padding-bottom:20px;border-bottom:1px solid var(--line)}   /* עיצוב חדש: קו מפריד מתחת למחיר */
   .plan ul{list-style:none;margin-bottom:28px;flex:1}
-  .plan li{padding:7px 0;font-size:.93rem;color:#cfdbee;display:flex;gap:10px;align-items:flex-start}
+  .plan li{padding:7px 0;font-size:.93rem;color:var(--body-text);display:flex;gap:10px;align-items:flex-start}
   .plan li::before{content:'✓';color:var(--accent);font-weight:900;flex-shrink:0}
-  .plan li.no{color:#94a3b8}
+  .plan li.no{color:var(--dim)}
   .plan li.no::before{content:'—';color:#475569}
   .maint-note{
     margin-top:22px;text-align:start;color:var(--muted);font-size:.95rem;
@@ -327,14 +369,14 @@
   .slider-row{display:flex;align-items:center;gap:16px}
   input[type=range]{
     flex:1;appearance:none;-webkit-appearance:none;height:6px;border-radius:99px;
-    background:linear-gradient(to left,var(--accent) var(--fill,30%),rgba(255,255,255,.1) var(--fill,30%));
+    background:linear-gradient(to left,var(--accent) var(--fill,30%),var(--soft) var(--fill,30%));
     outline:none;
   }
   input[type=range]::-webkit-slider-thumb{
     appearance:none;-webkit-appearance:none;width:22px;height:22px;border-radius:50%;
-    background:var(--accent);border:3px solid #0b0f14;box-shadow:0 0 0 2px var(--accent);cursor:pointer;
+    background:var(--accent);border:3px solid var(--thumb-ring);box-shadow:0 0 0 2px var(--accent);cursor:pointer;
   }
-  .pages-num{font-weight:800;font-size:1.2rem;min-width:70px;text-align:center;background:rgba(255,255,255,.05);border-radius:10px;padding:6px 10px}
+  .pages-num{font-weight:800;font-size:1.2rem;min-width:70px;text-align:center;background:var(--soft);border-radius:10px;padding:6px 10px}
   .extras{display:flex;flex-wrap:wrap;gap:10px}   /* עיצוב חדש: התוספות כגלולות */
   .extra{
     display:inline-flex;align-items:center;gap:8px;
@@ -363,12 +405,12 @@
   }
   .quote .range{color:var(--muted);font-size:.85rem;margin-bottom:20px}
   .quote-lines{border-top:1px solid var(--line);margin-top:18px;padding-top:14px;font-size:.88rem}
-  .quote-lines div{display:flex;justify-content:space-between;padding:4px 0;color:#cfdbee}
+  .quote-lines div{display:flex;justify-content:space-between;padding:4px 0;color:var(--body-text)}
   .quote-lines div span:last-child{direction:ltr}
   .quote .monthly{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:.88rem;color:var(--muted)}
   .quote .monthly b{color:var(--text)}
   .quote .btn{width:100%;justify-content:center;margin-top:22px}
-  .quote .disclaimer{font-size:.72rem;color:#94a3b8;margin-top:12px;text-align:center}
+  .quote .disclaimer{font-size:.72rem;color:var(--dim);margin-top:12px;text-align:center}
 
   /* ---------- process ---------- */
   #process{background:var(--bg2)}
@@ -380,7 +422,7 @@
   .step::before{
     content:counter(step);
     display:grid;place-items:center;width:40px;height:40px;border-radius:50%;
-    background:var(--accent);color:#06240f;   /* עיצוב חדש: מספר השלב בעיגול ירוק */
+    background:var(--accent);color:var(--on-accent);   /* עיצוב חדש: מספר השלב בעיגול ירוק */
     font-weight:900;font-size:1.05rem;margin-bottom:14px;
   }
   .step h3{font-size:1.05rem;font-weight:700;margin-bottom:6px}
@@ -414,7 +456,7 @@
     width:96px;height:96px;border-radius:50%;
     display:grid;place-items:center;
     background:linear-gradient(135deg,var(--accent),var(--accent2));
-    color:#06240f;font-weight:900;font-size:2.2rem;letter-spacing:-1px;
+    color:var(--on-accent);font-weight:900;font-size:2.2rem;letter-spacing:-1px;
   }
   .portrait-fallback span{color:var(--muted);font-size:.8rem}
   .portrait .badge{   /* עיצוב חדש: תג השם בתוך פינת התמונה, שם + תפקיד */
@@ -478,7 +520,7 @@
     padding:13px 16px;color:var(--text);font-family:inherit;font-size:.95rem;outline:none;transition:border-color .2s;
   }
   .lead-form input[type=text]:focus,.lead-form input[type=tel]:focus{border-color:var(--accent2)}
-  .lead-form input::placeholder{color:#94a3b8}
+  .lead-form input::placeholder{color:var(--dim)}
   /* חדש: שדה שהדפדפן מילא אוטומטית נשאר בצבעי האתר במקום רקע לבן */
   .lead-form input:-webkit-autofill{-webkit-text-fill-color:var(--text);box-shadow:0 0 0 1000px #243140 inset;caret-color:var(--text)}
   .pick{display:flex;flex-wrap:wrap;gap:8px}
@@ -498,7 +540,7 @@
   .lead-status{font-size:.9rem;text-align:center;min-height:1.5em;font-weight:600}
   .lead-status.ok{color:var(--accent)}
   .lead-status.err{color:#f87171}
-  .lead-note{font-size:.74rem;color:#94a3b8;text-align:center}
+  .lead-note{font-size:.74rem;color:var(--dim);text-align:center}
   .hp{display:none}
 
   /* ---------- chatbot ---------- */
@@ -506,7 +548,7 @@
     position:fixed;bottom:22px;left:22px;z-index:200;
     width:60px;height:60px;border-radius:50%;border:none;cursor:pointer;
     background:linear-gradient(135deg,var(--accent),var(--accent2));
-    color:#06240f;font-size:1.6rem;display:grid;place-items:center;
+    color:var(--on-accent);font-size:1.6rem;display:grid;place-items:center;
     box-shadow:0 10px 32px rgba(74,222,128,.4);
     transition:transform .2s;
   }
@@ -556,17 +598,17 @@
     display:flex;gap:10px;padding:12px 14px;border-top:1px solid var(--line);background:var(--card);
   }
   .chat-input input{
-    flex:1;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:12px;
+    flex:1;background:var(--soft);border:1px solid var(--line);border-radius:12px;
     padding:10px 14px;color:var(--text);font-family:inherit;font-size:.9rem;outline:none;
   }
   .chat-input input:focus{border-color:var(--accent2)}
   .chat-input button{
     background:var(--accent);border:none;border-radius:12px;width:44px;cursor:pointer;
-    font-size:1.1rem;display:grid;place-items:center;color:#06240f;transition:background .2s;
+    font-size:1.1rem;display:grid;place-items:center;color:var(--on-accent);transition:background .2s;
   }
   .chat-input button:hover{background:#5ef092}
   .chat-secure{
-    text-align:center;font-size:.68rem;color:#94a3b8;padding:6px 14px 10px;background:var(--card);
+    text-align:center;font-size:.68rem;color:var(--dim);padding:6px 14px 10px;background:var(--card);
   }
 
   footer{
@@ -624,7 +666,7 @@
   </div>
 </nav>
 
-<header>
+<header class="band-dark">
   <canvas id="grid-canvas" aria-hidden="true"></canvas>
   <div class="hero-inner">
     <div>
@@ -643,6 +685,9 @@
     </div>
 
     <div class="browser-wrap">
+      <!-- חדש: תגיות צפות להמחשה -->
+      <div class="chip c1" aria-hidden="true"><span class="cic"><svg class="isv"><use href="#i-check"/></svg></span><span>פנייה חדשה מהאתר<small>התקבלה עכשיו</small></span></div>
+      <div class="chip c2" aria-hidden="true"><span class="cic">₪</span><span>מחיר ידוע מראש<small>בלי הפתעות בסוף</small></span></div>
       <div class="browser" aria-hidden="true">
         <div class="browser-bar">
           <span class="b-dot" style="background:#f87171"></span>
@@ -672,6 +717,19 @@
       <div class="svc reveal"><span class="ic"><svg class="isv"><use href="#i-bot"/></svg></span><h3>צ'אט בוט AI</h3><p>נציג וירטואלי שעונה ללקוחות 24/7 ישירות מהאתר — נסו בעצמכם את הבוט שבפינת המסך.</p></div>
       <div class="svc reveal"><span class="ic"><svg class="isv"><use href="#i-chart"/></svg></span><h3>קידום ותחזוקה</h3><p>SEO טכני, מהירות, אבטחה ועדכונים שוטפים — כדי שהאתר ימשיך לעבוד בשבילכם.</p></div>
     </div>
+    <!-- חדש: השוואה בין עסק בלי אתר לעסק עם אתר -->
+    <div class="cmp reveal">
+      <h3>מה משתנה כשלעסק יש אתר משלו</h3>
+      <table>
+        <thead><tr><th scope="col"><span class="sr-only">נושא</span></th><th scope="col">בלי אתר</th><th scope="col" class="yes">עם אתר מסטודיו בקליק</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">כשמחפשים אתכם</th><td>מוצאים רק עמוד ברשת חברתית, אם בכלל</td><td class="yes"><svg class="isv"><use href="#i-check"/></svg>עמוד משלכם עם כל הפרטים, שיכול להופיע בגוגל</td></tr>
+          <tr><th scope="row">פניות מלקוחות</th><td>רק בטלפון, ורק כשאתם זמינים</td><td class="yes"><svg class="isv"><use href="#i-check"/></svg>טופס ווואטסאפ שזמינים בכל שעה</td></tr>
+          <tr><th scope="row">רושם ראשוני</th><td>נראים כמו כל עסק אחר</td><td class="yes"><svg class="isv"><use href="#i-check"/></svg>עיצוב שנבנה סביב העסק שלכם</td></tr>
+          <tr><th scope="row">המחיר</th><td>הצעות לא ברורות ותוספות בדרך</td><td class="yes"><svg class="isv"><use href="#i-check"/></svg>מחיר ידוע מראש, כתוב באתר</td></tr>
+        </tbody>
+      </table>
+    </div>
   </div>
 </section>
 
@@ -679,7 +737,7 @@
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="sec-tag">מסלולים ומחירים</span>
-      <h2>מחיר שקוף. בלי הפתעות בסוף.</h2>
+      <h2>מחיר שקוף. <span class="hl">בלי הפתעות בסוף.</span></h2>
       <p>שלושה מסלולים ברורים שמכסים את רוב העסקים. צריכים משהו אחר? המחשבון למטה יתפור לכם הצעה מדויקת.</p>
     </div>
     <div class="plans">
@@ -744,7 +802,7 @@
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="sec-tag">מחשבון הצעת מחיר</span>
-      <h2>כמה זה יעלה לכם? חשבו בעצמכם.</h2>
+      <h2>כמה זה יעלה לכם? <span class="hl">חשבו בעצמכם.</span></h2>
       <p>בחרו מה אתם צריכים וקבלו הערכת מחיר מיידית — בלי להשאיר פרטים ובלי שיחת מכירה.</p>
     </div>
 
@@ -797,7 +855,7 @@
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="sec-tag">איך זה עובד</span>
-      <h2>חמישה שלבים מהשיחה הראשונה ועד אתר באוויר</h2>
+      <h2>חמישה שלבים מהשיחה הראשונה <span class="hl">ועד אתר באוויר</span></h2>
     </div>
     <div class="steps">
       <div class="step reveal"><h3>שיחת אפיון</h3><p>מכירים את העסק, הקהל והמטרות. מגדירים יחד מה האתר צריך להשיג.</p></div>
@@ -877,11 +935,11 @@
   </div>
 </section>
 
-<section id="contact">
+<section id="contact" class="band-dark">
   <div class="wrap contact-grid reveal">
     <div class="contact-copy">
       <span class="sec-tag">יצירת קשר</span>
-      <h2>מוכנים לאתר שעובד? זה מתחיל בקליק.</h2>
+      <h2>מוכנים לאתר שעובד? <span class="hl">זה מתחיל בקליק.</span></h2>
       <p>השאירו פרטים ונחזור אליכם עם הצעת מחיר מסודרת. בלי התחייבות ובלי לחץ.</p>
       <a class="info-card" id="wa-btn" href="#" target="_blank" rel="noopener"><small>וואטסאפ</small><b dir="ltr" style="text-align:right">050-212-6454</b></a>
       <a class="info-card" id="mail-btn" href="#"><small>מייל</small><b>שלחו לנו מייל</b></a>
@@ -945,7 +1003,7 @@
 <aside aria-label="צ'אט עם העוזר">
 <div id="chat-panel" dir="rtl" role="dialog" aria-label="צ'אט עם קליקי">
   <div class="chat-head">
-    <div class="avatar"><svg class="isv" style="color:#06240f;font-size:1.3rem"><use href="#i-bot"/></svg></div>
+    <div class="avatar"><svg class="isv" style="color:var(--on-accent);font-size:1.3rem"><use href="#i-bot"/></svg></div>
     <div><b>קליקי — העוזר של הסטודיו</b><small>זמין עכשיו · עונה רק על ענייני האתר</small></div>
   </div>
   <div class="chat-msgs" id="chat-msgs" aria-live="polite"></div>

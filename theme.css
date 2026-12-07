@@ -1,53 +1,64 @@
-/* חדש: מצב בהיר לאתר. מופעל כשיש class="light" על <html> (הכפתור נמצא ב-theme.js).
-   בהיר הוא ברירת המחדל (נקבע בסקריפט הקצר שב-head); כהה נשמר למי שבחר בו בכפתור. */
+/* מצב בהיר לאתר. מופעל כשיש class="light" על <html> (הכפתור נמצא ב-theme.js).
+   בהיר הוא ברירת המחדל (נקבע בסקריפט הקצר שב-head); כהה נשמר למי שבחר בו בכפתור.
+   כמעט הכול נשלט דרך משתני צבע, כך שמספיק להחליף אותם. */
 html.light{
   --bg:#ffffff;
-  --bg2:#f3f6fb;
+  --bg2:#f2f6fc;
   --card:#ffffff;
   --card-hover:#f5f8fd;
   --line:rgba(15,35,70,.14);
-  --text:#0f1b2d;
+  --text:#0c1730;
   --muted:#4d5f78;
   --accent:#15803d;        /* ירוק כהה יותר, כדי שטקסט ירוק יהיה קריא על לבן */
   --accent-dark:#166534;
-  --accent2:#2563eb;
+  --accent2:#1d4ed8;
   --accent3:#7c3aed;
+  --on-accent:#ffffff;
+  --body-text:#33445c;
+  --dim:#64748b;
+  --soft:rgba(15,35,70,.07);
+  --nav-bg:rgba(255,255,255,.96);
+  --nav-solid:rgba(255,255,255,.98);
+  --thumb-ring:#ffffff;
   --shadow:0 18px 50px rgba(15,35,70,.12);
   color-scheme:light;
 }
-/* טקסט על רקע ירוק: לבן במקום ירוק כהה */
-html.light ::selection{color:#fff}
-html.light .btn,html.light .nav-links a.btn,html.light .nav-links a.btn:hover,html.light .skip,
-html.light .logo .brick,html.light .plan .flag,html.light .step::before,html.light .portrait-fallback .initials,
-html.light #chat-fab,html.light .chat-input button,html.light .cta .btn{color:#fff}
-html.light .btn:hover,html.light .chat-input button:hover{background:#166534;box-shadow:0 10px 28px rgba(21,128,61,.28)}
-html.light .btn.ghost{color:var(--text);background:#fff;border-color:rgba(15,35,70,.22)}
-html.light .btn.ghost:hover{background:#f3f6fb;box-shadow:none}
-/* סרגל הניווט והתפריט הנפתח */
-html.light nav{background:rgba(255,255,255,.86)}
-@media(max-width:900px){html.light .nav-links{background:rgba(255,255,255,.98)}}
-/* כרטיסים: צל עדין במקום הפרדה בצבע */
-html.light .svc,html.light .plan,html.light .lead-form,html.light .info-card,html.light details,html.light .calc-panel,html.light .cta{box-shadow:0 6px 24px rgba(15,35,70,.06)}
-/* טקסטים שהוגדרו בצבע קבוע */
-html.light .plan li,html.light .quote-lines div,html.light p,html.light li,html.light th,html.light td{color:#33445c}
-html.light .plan li.no,html.light .quote .disclaimer,html.light .lead-note,html.light .chat-secure,html.light .lead-form input::placeholder{color:#64748b}
-html.light .plan li.no::before{color:#94a3b8}
-html.light b,html.light th{color:var(--text)}
-html.light .lead-status.err{color:#b91c1c}
-/* דמה הדפדפן בראש העמוד */
-html.light .browser-bar{background:#f3f6fb}
-html.light .browser-url{background:rgba(15,35,70,.07)}
-html.light .blk{background:rgba(15,35,70,.07)}
-html.light .blk.hero-blk{background:linear-gradient(120deg,rgba(21,128,61,.22),rgba(37,99,235,.22))}
-/* מחשבון */
-html.light input[type=range]{background:linear-gradient(to left,var(--accent) var(--fill,30%),rgba(15,35,70,.14) var(--fill,30%))}
-html.light input[type=range]::-webkit-slider-thumb{border-color:#fff}
-html.light .pages-num{background:rgba(15,35,70,.06)}
+/* עיצוב חדש: "רצועות" כהות בתוך האתר הבהיר (אזור הפתיחה ויצירת הקשר).
+   מחזירים בהן את משתני המצב הכהה, וכל מה שבתוכן מתעדכן לבד. */
+html.light .band-dark{
+  --bg:#090e1f;--bg2:#0d1429;--card:#131b36;--card-hover:#1a2446;
+  --line:rgba(148,180,255,.14);--text:#eef3fb;--muted:#9db0c9;
+  --accent:#4ade80;--accent-dark:#22c55e;--accent2:#60a5fa;--accent3:#c084fc;
+  --on-accent:#06240f;--body-text:#cfdbee;--dim:#94a3b8;--soft:rgba(255,255,255,.06);
+  --thumb-ring:#090e1f;--shadow:0 20px 60px rgba(0,0,0,.45);
+  color:var(--text);color-scheme:dark;
+}
+html.light #contact.band-dark{background:
+  radial-gradient(800px 480px at 90% 0,rgba(96,165,250,.20),transparent 60%),
+  radial-gradient(700px 480px at 5% 100%,rgba(74,222,128,.16),transparent 60%),#090e1f}
+/* הטופס נשאר כרטיס לבן על הרצועה הכהה */
+html.light #contact .lead-form{
+  --bg:#ffffff;--card:#ffffff;--line:rgba(15,35,70,.16);--text:#0c1730;--muted:#4d5f78;
+  --accent:#15803d;--accent2:#1d4ed8;--on-accent:#ffffff;--dim:#64748b;--soft:rgba(15,35,70,.07);
+  color:var(--text);color-scheme:light;box-shadow:0 24px 70px rgba(0,0,0,.35)}
 html.light .lead-form input:-webkit-autofill{box-shadow:0 0 0 1000px #eef3fb inset}
-/* צ'אט */
+
+html.light .btn:hover{box-shadow:0 10px 28px rgba(21,128,61,.28)}
+html.light .band-dark .btn:hover{box-shadow:0 10px 32px rgba(74,222,128,.35)}
+html.light .btn.ghost{border-color:rgba(15,35,70,.22)}
+html.light .band-dark .btn.ghost{border-color:var(--line)}
+/* כרטיסים על רקע בהיר: צל עדין */
+html.light .svc,html.light .plan,html.light details,html.light .calc-panel,html.light .cta,html.light .cmp table{box-shadow:0 6px 24px rgba(15,35,70,.06)}
+html.light .hl{box-shadow:0 10px 26px rgba(21,128,61,.2)}
+html.light .lead-status.err{color:#b91c1c}
+html.light .band-dark .lead-status.err{color:#f87171}
+html.light .blk.hero-blk{background:linear-gradient(120deg,rgba(74,222,128,.28),rgba(96,165,250,.28))}
 html.light #chat-panel{box-shadow:0 24px 70px rgba(15,35,70,.22)}
 html.light .chat-chips button{color:#1d4ed8;background:rgba(37,99,235,.07);border-color:rgba(37,99,235,.3)}
-html.light .chat-input input{background:#f3f6fb}
+/* עמודי המשנה (מדריכים, תקנון): טקסט שהוגדר בצבע קבוע */
+html.light body:has(>nav .back)>main p,html.light body:has(>nav .back)>main li,html.light body:has(>nav .back)>main td{color:#33445c}
+html.light body:has(>nav .back)>main b,html.light body:has(>nav .back)>main th{color:var(--text)}
+html.light .cta .btn,html.light body>nav .logo .brick{color:#fff}
 
 /* כפתור החלפת המצב (קיים בשני המצבים) */
 #theme-btn{
@@ -63,7 +74,7 @@ html.light .chat-input input{background:#f3f6fb}
 html.light #theme-btn .sun{display:block}
 html.light #theme-btn .moon{display:none}
 
-/* חדש: כניסה רכה לתוכן בעמודי המשנה */
+/* כניסה רכה לתוכן בעמודי המשנה */
 @keyframes pageIn{from{opacity:0;transform:translateY(16px)}}
-main#main{animation:pageIn .6s ease both}
-@media(prefers-reduced-motion:reduce){main#main{animation:none}}
+body:has(>nav .back)>main#main{animation:pageIn .6s ease both}
+@media(prefers-reduced-motion:reduce){body:has(>nav .back)>main#main{animation:none}}
