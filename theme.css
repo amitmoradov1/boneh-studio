@@ -1,0 +1,64 @@
+/* חדש: מצב בהיר לאתר. מופעל כשיש class="light" על <html> (הכפתור נמצא ב-theme.js).
+   ברירת המחדל נשארת העיצוב הכהה; כאן רק דורסים צבעים. */
+html.light{
+  --bg:#ffffff;
+  --bg2:#f3f6fb;
+  --card:#ffffff;
+  --card-hover:#f5f8fd;
+  --line:rgba(15,35,70,.14);
+  --text:#0f1b2d;
+  --muted:#4d5f78;
+  --accent:#15803d;        /* ירוק כהה יותר, כדי שטקסט ירוק יהיה קריא על לבן */
+  --accent-dark:#166534;
+  --accent2:#2563eb;
+  --accent3:#7c3aed;
+  --shadow:0 18px 50px rgba(15,35,70,.12);
+  color-scheme:light;
+}
+/* טקסט על רקע ירוק: לבן במקום ירוק כהה */
+html.light ::selection{color:#fff}
+html.light .btn,html.light .nav-links a.btn,html.light .nav-links a.btn:hover,html.light .skip,
+html.light .logo .brick,html.light .plan .flag,html.light .step::before,html.light .portrait-fallback .initials,
+html.light #chat-fab,html.light .chat-input button,html.light .cta .btn{color:#fff}
+html.light .btn:hover,html.light .chat-input button:hover{background:#166534;box-shadow:0 10px 28px rgba(21,128,61,.28)}
+html.light .btn.ghost{color:var(--text);background:#fff;border-color:rgba(15,35,70,.22)}
+html.light .btn.ghost:hover{background:#f3f6fb;box-shadow:none}
+/* סרגל הניווט והתפריט הנפתח */
+html.light nav{background:rgba(255,255,255,.86)}
+@media(max-width:900px){html.light .nav-links{background:rgba(255,255,255,.98)}}
+/* כרטיסים: צל עדין במקום הפרדה בצבע */
+html.light .svc,html.light .plan,html.light .lead-form,html.light .info-card,html.light details,html.light .calc-panel,html.light .cta{box-shadow:0 6px 24px rgba(15,35,70,.06)}
+/* טקסטים שהוגדרו בצבע קבוע */
+html.light .plan li,html.light .quote-lines div,html.light p,html.light li,html.light th,html.light td{color:#33445c}
+html.light .plan li.no,html.light .quote .disclaimer,html.light .lead-note,html.light .chat-secure,html.light .lead-form input::placeholder{color:#64748b}
+html.light .plan li.no::before{color:#94a3b8}
+html.light b,html.light th{color:var(--text)}
+html.light .lead-status.err{color:#b91c1c}
+/* דמה הדפדפן בראש העמוד */
+html.light .browser-bar{background:#f3f6fb}
+html.light .browser-url{background:rgba(15,35,70,.07)}
+html.light .blk{background:rgba(15,35,70,.07)}
+html.light .blk.hero-blk{background:linear-gradient(120deg,rgba(21,128,61,.22),rgba(37,99,235,.22))}
+/* מחשבון */
+html.light input[type=range]{background:linear-gradient(to left,var(--accent) var(--fill,30%),rgba(15,35,70,.14) var(--fill,30%))}
+html.light input[type=range]::-webkit-slider-thumb{border-color:#fff}
+html.light .pages-num{background:rgba(15,35,70,.06)}
+html.light .lead-form input:-webkit-autofill{box-shadow:0 0 0 1000px #eef3fb inset}
+/* צ'אט */
+html.light #chat-panel{box-shadow:0 24px 70px rgba(15,35,70,.22)}
+html.light .chat-chips button{color:#1d4ed8;background:rgba(37,99,235,.07);border-color:rgba(37,99,235,.3)}
+html.light .chat-input input{background:#f3f6fb}
+
+/* כפתור החלפת המצב (קיים בשני המצבים) */
+#theme-btn{
+  margin-inline-start:auto;margin-inline-end:14px;flex:none;
+  width:40px;height:40px;border-radius:50%;cursor:pointer;
+  display:grid;place-items:center;
+  background:transparent;color:var(--text);border:1px solid var(--line);
+  transition:background .2s,border-color .2s;
+}
+#theme-btn:hover{border-color:var(--accent)}
+#theme-btn svg{width:20px;height:20px;display:block}
+#theme-btn .sun{display:none}
+html.light #theme-btn .sun{display:block}
+html.light #theme-btn .moon{display:none}
