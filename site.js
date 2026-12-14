@@ -8,10 +8,10 @@ window.SITE = {
   mailSubject: 'הצעת מחיר לאתר',
   formKey: '14310df3-c30e-46bc-870c-9acf517d356c',
 
-  /* עמית: הדביקו כאן את קוד האתר מ־GoatCounter (החלק שלפני .goatcounter.com).
-     לדוגמה click-studio-il  →  https://click-studio-il.goatcounter.com
-     השאירו את PASTE_GOATCOUNTER_CODE כל עוד אין חשבון. האנליטיקה לא תיטען. */
-  goatcounter: 'PASTE_GOATCOUNTER_CODE'
+  /* הקוד של חשבון GoatCounter: החלק שלפני .goatcounter.com.
+     clickstudio  →  https://clickstudio.goatcounter.com/count
+     הסקריפט נטען בלי עוגיות. אין להוסיף data-goatcounter-settings שמפעיל עוגייה. */
+  goatcounter: 'clickstudio'
 };
 
 (function () {
