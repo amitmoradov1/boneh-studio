@@ -53,7 +53,7 @@
       #a11y-btn{display:none !important}
       #a11y-nav{display:inline-flex;width:40px;height:40px;padding:0;border-radius:50%}
       #a11y-nav span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-      #a11y-panel{top:68px;bottom:auto;right:12px;left:12px;width:auto;max-height:min(70vh,520px);overflow:auto}
+      #a11y-panel{top:76px;bottom:auto;right:12px;left:12px;width:auto;max-height:min(70vh,520px);overflow:auto}
     }
   `;
   const style = document.createElement('style');

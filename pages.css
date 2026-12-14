@@ -41,6 +41,11 @@ main h2::before{content:'';position:absolute;inset-inline-start:0;top:.2em;botto
 main h3{font-family:'Rubik','Heebo',sans-serif}
 main li::marker{color:var(--accent)}
 main table{border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+@media(max-width:700px){
+  /* טבלה רחבה גלשה שמאלה אל מתחת לכפתור הוואטסאפ. הגלילה נשארת בתוך העמודה. */
+  main .hscroll{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  main .hscroll table{width:max-content;min-width:100%;margin:0}
+}
 main th,main td{padding:13px 16px}
 main thead th{background:var(--soft);font-size:.88rem}
 main tr:last-child td{border-bottom:none}
