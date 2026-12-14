@@ -1,4 +1,4 @@
-/* חדש: כפתור מעבר בין עיצוב כהה לבהיר. ההעדפה נשמרת רק בדפדפן של הגולש (localStorage). */
+/* כפתור מעבר בין עיצוב כהה לבהיר. ההעדפה נשמרת רק בדפדפן של הגולש (localStorage). */
 (function () {
   var KEY = 'theme';
   var html = document.documentElement;
@@ -14,10 +14,11 @@
 
   function sync() {
     var light = html.classList.contains('light');
-    // התווית מתארת את הפעולה שתקרה בלחיצה
     btn.setAttribute('aria-label', light ? 'מעבר לעיצוב כהה' : 'מעבר לעיצוב בהיר');
     btn.title = btn.getAttribute('aria-label');
     btn.setAttribute('aria-pressed', light ? 'true' : 'false');
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', light ? '#ffffff' : '#090e1f');
   }
 
   btn.addEventListener('click', function () {

@@ -1,0 +1,73 @@
+/* כפתור וואטסאפ צף, קישורי קשר בכותרת, ומרווחים כך שהכפתורים לא מכסים תוכן במובייל. */
+
+.nav-end{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.nav-wa{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  background:#25D366;color:#06240f !important;font-weight:800;text-decoration:none;
+  border-radius:999px;padding:8px 14px;font-size:.88rem;line-height:1;white-space:nowrap;
+}
+.nav-wa:hover{filter:brightness(1.06)}
+.nav-phone{
+  position:relative;display:inline-flex;align-items:center;gap:6px;
+  color:var(--text);text-decoration:none;font-weight:700;font-size:.9rem;white-space:nowrap;
+}
+.nav-phone svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+
+.nav-wa-icon{
+  display:none;width:40px;height:40px;border-radius:50%;background:#25D366;color:#fff;
+  place-items:center;flex:none;text-decoration:none;
+}
+.nav-wa-icon svg{width:22px;height:22px;display:block}
+@media(max-width:900px){.nav-wa-icon{display:grid}}
+
+.wa-fab{
+  position:fixed;z-index:205;left:22px;bottom:96px;
+  width:56px;height:56px;border-radius:50%;background:#25D366;color:#fff;
+  display:grid;place-items:center;text-decoration:none;
+  box-shadow:0 10px 28px rgba(37,211,102,.45);
+}
+.wa-fab svg{width:30px;height:30px;display:block}
+.wa-fab:hover{filter:brightness(1.06)}
+body:not(:has(#chat-fab)) .wa-fab{bottom:22px}
+
+#chat-panel{z-index:206}
+#chat-fab{z-index:207}
+
+html{scroll-padding-top:76px;scroll-padding-bottom:96px}
+
+@media(max-width:700px){
+  .wa-fab,#chat-fab{
+    width:46px;height:46px;left:10px;
+  }
+  #chat-fab{bottom:calc(10px + env(safe-area-inset-bottom))}
+  .wa-fab{bottom:calc(64px + env(safe-area-inset-bottom))}
+  body:not(:has(#chat-fab)) .wa-fab{bottom:calc(10px + env(safe-area-inset-bottom))}
+  #chat-panel{
+    left:10px;
+    bottom:calc(112px + env(safe-area-inset-bottom));
+    width:min(370px, calc(100vw - 20px));
+    height:min(520px, calc(100svh - 150px - env(safe-area-inset-bottom)));
+  }
+  .wa-fab svg{width:26px;height:26px}
+
+  /* תוכן העמוד לא נכנס מתחת לעמודת הכפתורים הצפים משמאל */
+  .wrap, footer{padding-left:72px}
+  body:not(:has(#chat-fab)) main{padding-left:72px}
+  #contact{padding-bottom:28px}
+  body:has(#chat-fab) footer{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+  body:not(:has(#chat-fab)) footer{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+
+  .nav-phone{
+    width:40px;height:40px;display:grid;place-items:center;padding:0;
+    border:1px solid var(--line);border-radius:50%;
+  }
+  .nav-phone span{
+    position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;
+  }
+  .nav-end .back{font-size:.82rem}
+  .nav-wa{padding:8px 12px}
+}
+
+@media(max-width:420px){
+  .nav-end .back{font-size:.78rem}
+}

@@ -23,7 +23,7 @@ html.light{
   --shadow:0 18px 50px rgba(15,35,70,.12);
   color-scheme:light;
 }
-/* שינוי: במצב הבהיר כל האתר בהיר, כולל אזור הפתיחה ויצירת הקשר (בלי רצועות כהות). */
+/* במצב הבהיר כל האתר בהיר, כולל אזור הפתיחה ויצירת הקשר. */
 html.light header.band-dark,html.light #contact.band-dark,html.light .page-hero{background:
   radial-gradient(900px 520px at 88% -8%,rgba(37,99,235,.13),transparent 62%),
   radial-gradient(760px 500px at 6% 108%,rgba(21,128,61,.12),transparent 62%),
