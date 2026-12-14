@@ -26,13 +26,9 @@
 
 ## אנליטיקה (GoatCounter)
 
-האתר מוכן ל־[GoatCounter](https://www.goatcounter.com/): סטטיסטיקה בלי עוגיות, שמתאימה גם לעסק קטן. כל עוד לא הודבק קוד, שום סקריפט לא נטען.
+האתר משתמש ב־[GoatCounter](https://www.goatcounter.com/): סטטיסטיקה בלי עוגיות. `site.js` נטען בכל עמוד ומזריק את `https://gc.zgo.at/count.js` עם נקודת הקצה `https://clickstudio.goatcounter.com/count` (השדה `goatcounter` הוא `clickstudio`). אין עוגייה ואין הגדרות שמדליקות אחת.
 
-1. פותחים חשבון ב־goatcounter.com ומוסיפים את האתר `click-studio-il.com`.
-2. מעתיקים את קוד האתר. זה החלק שלפני `.goatcounter.com`. לדוגמה, אם הכתובת היא `https://click-studio-il.goatcounter.com`, הקוד הוא `click-studio-il`.
-3. מדביקים אותו ב־`site.js` במקום `PASTE_GOATCOUNTER_CODE`, בשדה `goatcounter`, ודוחפים את השינוי.
-
-אחרי זה נספרות צפיות בעמודים, וגם ארבע פעולות: שליחת טופס (`lead-form`), לחיצה על וואטסאפ (`lead-whatsapp`), על טלפון (`lead-phone`) ועל מייל (`lead-email`). הן מופיעות ב־GoatCounter כאירועים.
+נספרות צפיות בעמודים, וגם ארבע פעולות: שליחת טופס (`lead-form`), לחיצה על וואטסאפ (`lead-whatsapp`), על טלפון (`lead-phone`) ועל מייל (`lead-email`). הן מופיעות ב־GoatCounter כאירועים.
 
 השירות החינמי מיועד לשימוש סביר, כולל אתר של עסק קטן או בינוני. תעבורה גדולה מאוד דורשת אירוח עצמי.
 
